@@ -1,0 +1,410 @@
+
+/* GEMWARD / Moonlit Expedition. Complete interface, December 2026. */
+:root{--gw-ink:#101f2a;--gw-surface:#182c38;--gw-card:#223c47;--gw-line:#64777c;--gw-paper:#eee4cd;--gw-copper:#c69a62;--gw-mint:#9ee4ca;--gw-soft:#a6bbc2;--gw-red:#f1a29b}
+#gameScene.gw5{font-family:'Noto Sans Thai',Tahoma,sans-serif;color:var(--gw-paper);background:#0c1922!important;--gold:#edc98e;--light:#f8efdb;--muted:#b4c6c9;--border:#425965;--panel:#182c38;--panel2:#203a46}
+#gameScene.gw5::before{background:radial-gradient(ellipse at 38% 40%,#29453f66,transparent 65%),linear-gradient(135deg,#142b35,#0b1822)!important;z-index:0!important}
+#gameScene.gw5::after{border:0!important;box-shadow:none!important}
+#gameScene.gw5 [hidden]{display:none!important}
+#gameScene.gw5 :is(button,input,select,textarea){font-family:'Noto Sans Thai',Tahoma,sans-serif;letter-spacing:0;}
+#gameScene.gw5 button{background:linear-gradient(180deg,#28434f,#1d3440)!important;border:1px solid #526773!important;border-radius:10px!important;color:#eee8d7!important;box-shadow:inset 0 1px #ffffff12,0 2px 2px #0002!important;text-shadow:none!important;transition:background .16s,border-color .16s,transform .16s!important;animation:none!important}
+#gameScene.gw5 button:not(:disabled):hover{background:linear-gradient(180deg,#355963,#294852)!important;border-color:#a8d6c5!important;box-shadow:inset 0 1px #ffffff22,0 4px 12px #0004!important}
+#gameScene.gw5 button:not(:disabled):active{transform:translateY(1px)}
+#gameScene.gw5 button:disabled{opacity:.48!important;cursor:not-allowed;filter:saturate(.45)}
+#gameScene.gw5 :is(button.active,button.selected,button[aria-selected=true],button[aria-pressed=true],button[aria-current=page]){background:linear-gradient(140deg,#31564e,#213f3d)!important;border-color:#9fe3c5!important;box-shadow:inset 0 -3px #9fe3c5!important}
+#gameScene.gw5 :is(button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #bbf6dd!important;outline-offset:3px!important}
+#gameScene.gw5 :is(.goldbtn,#startBtn,#accountSubmit,#redeemSubmit){color:#172b30!important;background:linear-gradient(180deg,#f0cf91,#d3a569)!important;border:1px solid #ffe2a5!important;box-shadow:inset 0 1px #fff4cf,0 4px 0 #735432,0 7px 18px #0004!important;font-weight:700!important}
+#gameScene.gw5 :is(.goldbtn,#startBtn,#accountSubmit,#redeemSubmit):not(:disabled):hover{background:linear-gradient(180deg,#ffe2a3,#e7bc7d)!important;border-color:#fff2d0!important}
+#gameScene.gw5 :is(input:not([type=range]),select,textarea){background:#0c202b!important;border:1px solid #607b87!important;border-radius:9px!important;color:#f7efdd!important;padding:11px 13px;font-size:13px;min-height:44px;box-shadow:inset 0 2px 4px #0003!important}
+#gameScene.gw5 input::placeholder{color:#8fa9b2!important}
+#gameScene.gw5 .gwIcon{width:25px;height:25px;display:block;flex:none;color:inherit;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#gameScene.gw5 .gwIconWrap{width:34px;height:34px;display:grid;place-items:center;color:#abdcca;border-radius:10px;background:#0d232b66;flex:none}
+#gameScene.gw5 :is(.eyebrow,.sectiontitle){color:#d6b78a!important;letter-spacing:.10em;font-size:10px;font-weight:600}
+#gameScene.gw5 :is(.desc,.muted,.damagenote,.accountNote){color:#b9cbd0!important;line-height:1.85;font-size:12px}
+#gameScene.gw5 .modal{background:radial-gradient(ellipse at center,#102a3599,#050e18db)!important;backdrop-filter:blur(7px);padding:24px!important;z-index:100!important}
+#gameScene.gw5 .modal>:is(div,section,form){background:linear-gradient(155deg,#243e49 0,#172b37 45%,#122431 100%)!important;background-image:linear-gradient(155deg,#243e49,#172b37 45%,#122431)!important;border:1px solid #a58c69!important;border-radius:20px!important;box-shadow:0 30px 100px #0009,inset 0 0 0 5px #10212d,inset 0 0 0 6px #68817d55!important;padding:28px!important;color:#f4ecd9!important;max-height:calc(100dvh - 48px)!important;max-width:calc(100vw - 48px)!important;overflow:auto;position:relative;border-image:none!important;scrollbar-width:thin;scrollbar-color:#8ba79e #142b36}
+#gameScene.gw5 .modal>:is(div,section,form)::before,#gameScene.gw5 .modal>:is(div,section,form)::after{content:none!important;border:0!important;box-shadow:none!important;background:none!important}
+#gameScene.gw5 :is(.modalheading,.modal>div>header,.modal>section>header){background:none!important;border:0!important;border-bottom:1px solid #78918d55!important;padding:0 0 17px!important;margin:0 0 20px!important;position:relative!important;top:auto!important;display:flex;gap:16px;align-items:center;justify-content:space-between}
+#gameScene.gw5 :is(.modal h2,#cockpitTitle){font-family:'Noto Sans Thai',Tahoma,sans-serif!important;font-size:25px!important;line-height:1.5!important;color:#fff0cf!important;letter-spacing:0!important;text-shadow:none!important;font-weight:600!important}
+#gameScene.gw5 .modal h3{color:#f5dfb6!important;font-size:17px}
+#gameScene.gw5 :is(.closebtn,#closeAccount,.modal header>button:last-child){width:40px!important;height:40px!important;min-width:40px;min-height:40px;display:grid;place-items:center;padding:0!important;font-size:20px!important;flex:none;background:#0f2430!important;border-color:#637782!important;color:#d9e7e3!important}
+#gameScene.gw5 .spendWallet{background:#0e2630!important;border:1px solid #5f8079!important;border-radius:12px!important;padding:7px 12px!important;margin-left:auto;color:#ecca91!important}
+#gameScene.gw5 :is(.panel,.statgrid,.tipbox,.inventoryFacts,.craftRules,.cloudCard,.fleetSummary,.damageempty,.emptytower){background:#102832!important;border:1px solid #415f69!important;border-radius:12px!important;box-shadow:none!important;padding:16px;color:#ccd9d5}
+#gameScene.gw5 .cockpitbox{width:min(1060px,96vw)!important}
+#gameScene.gw5 #cockpitBody>.panel{border:0!important;background:transparent!important;padding:0!important}
+#gameScene.gw5 .smallbox{width:min(560px,96vw)!important}
+#gameScene.gw5 :is(.treebox,.handbookBox,.bestiarybox,.tacticalBox,.fleetBox,.inventoryBox,.auditBox,.shopbox,.relicbox){width:min(1240px,96vw)!important}
+#gameScene.gw5 :is(.accountTabs,.inspecttabs,.damagesorts,.handbookTabs,.petTabs){padding:5px!important;background:#0c222e!important;border:1px solid #425b65!important;border-radius:12px!important;gap:5px!important}
+#gameScene.gw5 :is(.accountTabs,.inspecttabs,.damagesorts) button{border:0!important;min-height:39px;background:transparent!important;box-shadow:none!important}
+#gameScene.gw5 :is(.accountTabs,.inspecttabs,.damagesorts) button.active{background:#35534f!important;box-shadow:none!important;color:#d2ffe5!important}
+#gameScene.gw5 :is(.skillShopCard,.fleetCard,.relicItemCard,.relicchoice,.relicShopCard,.handbookGrid article,.handbookGrid details,.auditRun,.nodecard,.forecast,.petLimitCard,.difficultychoices button,.gemchoice,.socket,.masterychoice,.evolutionchoices button,.branchCard,.craftRecipe){background:linear-gradient(145deg,#2a424b,#1b333e)!important;border:1px solid #657676!important;border-radius:12px!important;box-shadow:inset 0 1px #ffffff12!important;color:#f2ead8!important;}
+#gameScene.gw5 :is(.gemchoice,.socket,.evolutionchoices button,.skillShopCard,.fleetCard):hover{border-color:#d3ba88!important}
+#gameScene.gw5 :is(.gemchoice.equipped,.socket.filled){background:#2a4c45!important;border-color:#a4d9bc!important}
+#gameScene.gw5 .difficultychoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
+#gameScene.gw5 .difficultychoices button{display:flex;flex-direction:column;align-items:flex-start;min-height:165px!important;padding:18px!important;gap:10px;position:relative;}
+#gameScene.gw5 .difficultychoices button::before{content:'I';font:32px Georgia;color:#d5ba88;line-height:1}
+#gameScene.gw5 .difficultychoices button:nth-child(2)::before{content:'II';color:#a8e5d0}
+#gameScene.gw5 .difficultychoices button:nth-child(3)::before{content:'III';color:#efb3a6}
+#gameScene.gw5 .difficultychoices b{font-size:15px!important}
+#gameScene.gw5 .difficultychoices small{white-space:normal;font-size:11px;line-height:1.6;color:#b9cbcc!important}
+#gameScene.gw5 .difficultychoices em{font-size:9px;letter-spacing:.1em;align-self:flex-end}
+#gameScene.gw5 #settings>.smallbox{width:min(780px,96vw)!important}
+#gameScene.gw5 .forgeInspector{grid-template-columns:270px minmax(0,1fr)!important;gap:24px!important}
+#gameScene.gw5 :is(.forgeHero,.forgeBench,.class3Forge){background:#102733!important;border:1px solid #4e6871!important;border-radius:14px!important;box-shadow:none!important;padding:18px!important}
+#gameScene.gw5 .forgePortrait{height:180px!important;background:radial-gradient(ellipse,#659e7b44,transparent 70%)!important;border:0!important}
+#gameScene.gw5 .forgePortrait .profileicon{height:160px!important;width:160px!important}
+#gameScene.gw5 .statgrid{gap:8px;padding:14px!important;margin:16px 0!important}
+#gameScene.gw5 .statgrid b{font-size:25px!important;color:#f1d599!important;font-variant-numeric:tabular-nums}
+#gameScene.gw5 .statgrid small{color:#b7ced0!important;font-size:10px!important}
+#gameScene.gw5 :is(.sellbtn,.dangerbtn){color:#f1afa4!important;border-color:#b2777166!important}
+#gameScene.gw5 #buildPanel .arsenal{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important;margin-top:18px}
+#gameScene.gw5 .towerchoice{display:grid;grid-template-columns:64px 1fr!important;min-height:108px!important;gap:10px;padding:14px!important;background:#203c47!important;border-color:#67817f!important;border-radius:12px!important}
+#gameScene.gw5 .towerchoice .towericon{width:62px!important;height:74px!important;grid-row:1/4}
+#gameScene.gw5 .towerchoice strong{font-size:13px!important;white-space:normal}
+#gameScene.gw5 .towerchoice small{font-size:14px!important;color:#edcf99!important}
+#gameScene.gw5 .treebox .nodeAtlasLayout{grid-template-columns:160px minmax(0,1fr)!important;gap:18px}
+#gameScene.gw5 #nodeSchoolNav{background:#102630!important;border:1px solid #4a676c!important;border-radius:12px!important;padding:8px!important;scrollbar-width:thin}
+#gameScene.gw5 #nodeSchoolNav button{min-height:45px!important;margin-bottom:5px;border-color:transparent!important;text-align:left}
+#gameScene.gw5 .starmap{background:radial-gradient(ellipse,#23463d77,#0d202d 75%)!important;border:1px solid #557471!important;border-radius:14px!important;padding:12px!important}
+#gameScene.gw5 .treecontent{grid-template-columns:minmax(0,1fr) 240px!important;gap:18px}
+#gameScene.gw5 .pointdisplay{background:#25473f!important;border:1px solid #85ac90!important;border-radius:12px;padding:12px!important}
+#gameScene.gw5 .treefilters{padding:0!important;margin-bottom:16px!important}
+#gameScene.gw5 .treezoom button{padding:6px 10px;font-size:12px}
+#gameScene.gw5 #handbookNav{background:#102530!important;border-right:1px solid #4e696e!important;padding:12px!important}
+#gameScene.gw5 #handbookNav button{min-height:44px;margin:0 0 6px!important;}
+#gameScene.gw5 :is(.relicArt,.relicHeroArt,.illustratedRelicCard){filter:drop-shadow(0 7px 10px #0005)}
+#gameScene.gw5 .fixedRelicFrame{border-image:none!important}
+#gameScene.gw5 :is(.relicchoice,.relicShopCard){padding:20px!important}
+#gameScene.gw5 .relicchoice>img{max-height:170px;object-fit:contain}
+#gameScene.gw5 .relicchoices{gap:16px!important}
+#gameScene.gw5 .relicName{font-size:18px!important;color:#f4dbab!important}
+#gameScene.gw5 .accountBox{width:min(900px,96vw)!important;display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:32px!important;background:linear-gradient(90deg,#142f39 0 33%,#1c323e 33%)!important;padding:32px!important;}
+#gameScene.gw5 .accountBox>*{grid-column:2;min-width:0}
+#gameScene.gw5 .gwLoginHero{grid-column:1!important;grid-row:1/15!important;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px 10px!important;border:0!important;background:none!important;position:relative!important;overflow:visible!important;}
+#gameScene.gw5 .gwLoginLogo{display:none!important}
+#gameScene.gw5 .gwLoginHero::before{content:'✧';font:115px Georgia;color:#b8edcf;text-shadow:0 8px 24px #0004;display:block;margin-bottom:18px}
+#gameScene.gw5 .gwLoginHero::after{content:'GEMWARD';position:static!important;display:block;font:700 32px Georgia;color:#efcf97;letter-spacing:3px;order:1}
+#gameScene.gw5 .gwLoginTag{font-size:12px!important;line-height:1.9;color:#bed0ca!important;text-align:center;margin-top:20px!important;order:2;padding:0!important;}
+#gameScene.gw5 .gwLoginCrest{display:none!important}
+#gameScene.gw5 .accountBox header h2{font-size:23px!important}
+#gameScene.gw5 .accountBox header small{font-size:9px;letter-spacing:.16em;color:#c2a579}
+#gameScene.gw5 .accountBox #accountForm{gap:13px!important}
+#gameScene.gw5 .accountBox label{color:#d8e6e1;font-size:12px;gap:6px}
+#gameScene.gw5 .accountBox :is(#accountSubmit,#accountGuest){min-height:46px;font-size:13px!important}
+#gameScene.gw5 #accountGuest{background:#36564e!important;border:1px solid #95bfa6!important;color:#e6f6df!important;box-shadow:none!important}
+#gameScene.gw5 .accountNote{font-size:10px!important;margin-top:18px!important;color:#91adb8!important}
+#gameScene.gw5 .gwGateOr{margin:12px 0!important;color:#9bb4bc!important}
+#gameScene.gw5 .accountBox>button:last-child{margin-top:8px;font-size:11px;min-height:36px}
+#gameScene.gw5 #wavebanner{top:20%!important;left:50%!important;min-width:0!important;width:max-content!important;max-width:75%;padding:12px 30px!important;border:1px solid #d0b078!important;border-radius:4px 18px!important;background:#122c39f2!important;letter-spacing:.05em!important;font-size:23px!important;text-shadow:none!important;box-shadow:0 8px 30px #0005!important}
+#gameScene.gw5 #wavebanner::before,#gameScene.gw5 #wavebanner::after{display:none!important}
+#gameScene.gw5 #wavebanner.boss{border-color:#e8a59b!important;color:#ffd2bd!important;background:#492e36f2!important}
+#gameScene.gw5 #musicPanel,#gameScene.gw5 #skillMini{background:#183340!important;border:1px solid #809b92!important;border-radius:16px!important;box-shadow:0 20px 60px #0008!important}
+#gameScene.gw5 #floatingDps{background:#132c39f5!important;border:1px solid #73908b!important;border-radius:14px!important;padding:15px!important}
+#gameScene.gw5 #gwTooltip{position:fixed;z-index:10000;max-width:290px;background:#102733f7;border:1px solid #9bbcac;border-radius:12px;padding:13px 16px;box-shadow:0 12px 36px #0008;font-size:12px;line-height:1.8;color:#e1eedd;pointer-events:none}
+#gameScene.gw5 .gwShortcut{position:absolute;left:5px;top:5px;font:10px 'Chakra Petch',sans-serif;color:#6e776a;border:1px solid #8f947d77;border-radius:4px;min-width:17px;text-align:center}
+#gameScene.gw5 .gwRole{display:block;font-size:9px;line-height:1.4;color:#567066;grid-row:4;grid-column:1/-1;white-space:nowrap}
+#gameScene.gw5 .gwDialogKicker{display:block;font-size:9px;letter-spacing:.17em;color:#b5d2c2;margin-bottom:4px}
+#gameScene.gw5 .gwModalHint{font-size:11px;color:#9bb5bc;margin-top:8px}
+#gameScene.gw5 .gwSectionLabel{font-size:10px;font-weight:600;color:#c3aa80;letter-spacing:.12em}
+@media(min-width:1101px) and (min-height:601px){
+ #gameScene.gw5{--gw-rail:244px;--gw-gap:20px;--gw-left-area:calc(100vw - 284px)}
+ #gameScene.gw5 .masthead{left:20px!important;right:20px!important;top:14px!important;height:56px!important;z-index:27!important}
+ #gameScene.gw5 .wordmark{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;gap:12px!important;align-items:center}
+ #gameScene.gw5 .gwBrandSymbol{width:40px;height:48px;display:grid;place-items:center;border:1px solid #afc7a9;clip-path:polygon(50% 0,100% 20%,100% 80%,50% 100%,0 80%,0 20%);color:#c1f4d0;background:#37564d;font:36px Georgia}
+ #gameScene.gw5 .gwBrandName{font:700 25px Georgia;color:#f3d8a7;letter-spacing:3px;line-height:1.1}
+ #gameScene.gw5 .gwBrandName small{font:8px 'Chakra Petch',sans-serif;letter-spacing:2.5px;color:#a4bdbd;display:block;margin-top:6px}
+ #gameScene.gw5 .masthead nav{background:none!important;border:0!important;padding:0!important;gap:6px!important;box-shadow:none!important;max-width:none!important;flex-wrap:nowrap!important;width:auto!important;align-items:center!important;}
+ #gameScene.gw5 .masthead .iconbtn{width:38px!important;height:38px!important;border-radius:50%!important;background:#223a44!important}
+ #gameScene.gw5 .masthead .iconbtn .gwIcon{width:20px;height:20px}
+ #gameScene.gw5 .fieldhead{top:14px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;height:56px!important;width:452px!important;max-width:none!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;z-index:26!important}
+ #gameScene.gw5 .resourcebar{gap:8px!important;width:100%;height:100%}
+ #gameScene.gw5 .resourcePlaque{background:#152e39!important;background-image:none!important;border:1px solid #6e8077!important;border-radius:12px!important;filter:none!important;height:54px!important;width:145px!important;min-width:0!important;flex:1;display:flex!important;align-items:center;justify-content:flex-start;gap:9px!important;padding:7px 12px!important;position:relative}
+ #gameScene.gw5 .resourcePlaque .resourceicon{display:grid!important;place-items:center;font-size:22px!important;width:27px;flex:none}
+ #gameScene.gw5 .resourcePlaque>span:last-child{text-align:left!important;min-width:0}
+ #gameScene.gw5 .resourcePlaque small{position:static!important;padding:0!important;font-size:9px!important;line-height:1.2!important;text-align:left!important;margin:0 0 3px!important;letter-spacing:.03em!important;color:#adbec1!important}
+ #gameScene.gw5 .resourcePlaque strong{margin:0!important;font-size:20px!important;line-height:1.1!important;text-shadow:none!important;color:#fae7bf!important}
+ #gameScene.gw5 .resourcePlaque .corehealth{position:absolute;bottom:0;left:10px;right:10px;width:auto!important;height:3px!important;border:0!important;margin:0!important;overflow:hidden}
+ #gameScene.gw5 #gwCommandBack{position:absolute;z-index:10;right:20px;top:89px;bottom:20px;width:244px;border:1px solid #70827b;border-radius:19px;background:linear-gradient(165deg,#233d48,#152c38 60%,#112632);box-shadow:0 12px 28px #0005,inset 0 0 0 5px #122632,inset 0 0 0 6px #7b8e7955;pointer-events:none}
+ #gameScene.gw5 #gwCommandBack::before{content:'';position:absolute;top:-1px;left:32px;right:32px;height:3px;background:#acd8b7;box-shadow:0 2px 16px #bde6bc22}
+ #gameScene.gw5 #gwCommandTitle{position:absolute;right:38px;top:108px;width:208px;z-index:21;display:flex;justify-content:space-between;align-items:center}
+ #gameScene.gw5 #gwCommandTitle strong{font-size:16px;font-weight:600;color:#f0d6a6}
+ #gameScene.gw5 #gwCommandTitle small{font-size:8px;letter-spacing:.12em;color:#9eb5bc}
+ #gameScene.gw5 #cockpitDock{position:absolute!important;left:auto!important;right:36px!important;top:148px!important;bottom:auto!important;transform:none!important;display:grid!important;grid-template-columns:1fr 1fr!important;width:212px!important;height:auto!important;margin:0!important;padding:0!important;gap:7px!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+ #gameScene.gw5 #cockpitDock button{height:55px!important;min-height:55px!important;max-height:none!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;padding:6px 7px!important;gap:6px!important;text-align:left;position:relative;}
+ #gameScene.gw5 #cockpitDock button>span:last-child{font-size:11px!important;line-height:1.4!important;color:#ebeddd!important;text-shadow:none!important;white-space:normal}
+ #gameScene.gw5 #cockpitDock .gwIconWrap{width:28px;height:32px;background:none}
+ #gameScene.gw5 #cockpitDock .gwIcon{width:24px;height:24px}
+ #gameScene.gw5 #cockpitDock .dockNotice{top:-4px;right:-3px;min-width:17px;height:17px;padding:1px 4px;margin:0;background:#bedbb8;border:1px solid #e1f5d3;color:#163a30;box-shadow:none;font:700 10px/14px sans-serif;border-radius:6px;}
+ #gameScene.gw5 #cockpitDock [data-dock=build]{display:none!important}
+ #gameScene.gw5 #cockpitDock #skillShopBtn{grid-column:1/-1;background:#34544d!important;border-color:#8ab398!important;min-height:44px!important;height:44px!important;justify-content:center!important}
+ #gameScene.gw5 #nodeEarnHud{top:391px!important;left:auto!important;right:36px!important;width:212px!important;max-width:none!important;height:54px!important;transform:none!important;padding:9px 12px!important;border-color:#668b7e!important;border-radius:11px!important;z-index:22!important;background:#112f32!important}
+ #gameScene.gw5 #nodeEarnHud strong{font-size:11px!important;color:#c2eed1!important}
+ #gameScene.gw5 #nodeEarnHud small{font-size:9px!important;color:#a5beb7!important}
+ #gameScene.gw5 .nodeEarnTrack{height:4px!important;background:#061b25!important;border:0!important;margin-top:7px!important}
+ #gameScene.gw5 #gwSkillLabel{position:absolute;top:460px;right:37px;width:210px;z-index:22}
+ #gameScene.gw5 #utilityRail{right:36px!important;left:auto!important;top:482px!important;bottom:192px!important;width:212px!important;overflow:auto;gap:6px!important;z-index:22!important;}
+ #gameScene.gw5 #skillBelt{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
+ #gameScene.gw5 #skillBelt button{display:flex!important;flex-direction:column!important;height:85px!important;min-height:85px!important;width:100%!important;padding:5px!important;gap:2px!important;position:relative;opacity:.7!important;}
+ #gameScene.gw5 #skillBelt img{width:38px!important;height:38px!important;object-fit:contain}
+ #gameScene.gw5 #skillBelt b{position:absolute!important;right:5px!important;top:4px!important;font-size:11px!important;color:#e9d39d!important}
+ #gameScene.gw5 #skillBelt span{font-size:8px!important;line-height:1.3!important}
+ #gameScene.gw5 .gwSkillName{font-size:9px!important;color:#daebdc!important;white-space:nowrap}
+ #gameScene.gw5 #rankHud{top:584px!important;right:36px!important;left:auto!important;bottom:auto!important;width:212px!important;height:45px!important;padding:7px 10px!important;transform:none!important;display:flex!important;gap:8px!important;z-index:22!important;background:#122a35!important;border-color:#496570!important;text-align:left;}
+ #gameScene.gw5 #rankHud>span:last-child{display:flex!important;flex-direction:column!important;gap:2px!important;align-items:flex-start!important;min-width:0}
+ #gameScene.gw5 #rankHud #hudIdentity{font-size:10px!important;color:#dce9e0!important;max-width:170px}
+ #gameScene.gw5 #rankHud #rankPosition{font-size:9px!important;color:#9cb9bd!important;font-weight:400}
+ #gameScene.gw5 #rankHud :is(#rankTier,#rankBest,#liveRunScore){display:none!important}
+ #gameScene.gw5 #rankHud .rankCrest{font-size:21px!important;color:#b8d5c0!important;width:24px!important}
+ #gameScene.gw5 #championHud{position:absolute!important;top:644px!important;right:36px!important;left:auto!important;bottom:auto!important;transform:none!important;width:212px!important;height:55px!important;aspect-ratio:auto!important;border:1px solid #596a71!important;border-radius:10px!important;background:#162e3b!important;box-shadow:none!important;filter:none!important;padding:8px 12px!important;z-index:22!important;text-align:left;}
+ #gameScene.gw5 #championHud :is(.championFrame,.championCrownGlow){display:none!important}
+ #gameScene.gw5 #championHud .championText{position:static!important;inset:auto!important;transform:none!important;display:flex!important;align-items:flex-start!important;width:auto!important;height:auto!important;padding:0!important;text-align:left!important;gap:2px;}
+ #gameScene.gw5 #championHud .championHeading{font-size:9px!important;color:#c6b88f!important;letter-spacing:0}
+ #gameScene.gw5 #championHud .championName{font-size:11px!important;color:#d2e0dd!important;text-shadow:none!important;line-height:1.5!important}
+ #gameScene.gw5 #championHud .championScore{display:none!important}
+ #gameScene.gw5 #gwMapCaption{position:absolute;left:25px;top:91px;z-index:4;pointer-events:none;color:#e7d8b9;}
+ #gameScene.gw5 #gwMapCaption b{display:block;font-size:12px;font-weight:500}
+ #gameScene.gw5 #gwMapCaption span{display:block;font:9px 'Chakra Petch';letter-spacing:.16em;color:#91b8b1;margin-top:3px}
+ #gameScene.gw5>#map{mask-image:none!important;-webkit-mask-image:none!important;border:1px solid #81927c;border-radius:16px!important;box-shadow:0 10px 40px #0008,0 0 0 5px #1b3338,0 0 0 6px #5c756b66;z-index:2!important;}
+ #gameScene.gw5 .maptop{top:92px!important;left:auto!important;right:290px!important;z-index:5}
+ #gameScene.gw5 .maptop .mapbadge{background:#132b36!important;border:1px solid #6b8575!important;font-size:9px!important;border-radius:20px;padding:5px 12px}
+ #gameScene.gw5 .maptop .mapbadge:first-child{display:none!important}
+ #gameScene.gw5 .mapbottom{display:none!important}
+ #gameScene.gw5 #quickBuild{position:absolute!important;left:20px!important;right:auto!important;bottom:20px!important;top:auto!important;transform:none!important;width:var(--gw-left-area)!important;max-width:none!important;height:114px!important;display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:8px!important;padding:8px!important;border:1px solid #849185!important;border-radius:16px!important;background:linear-gradient(180deg,#2b4348,#182f3a)!important;box-shadow:0 7px 24px #0005!important;z-index:23!important;overflow:visible!important;}
+ #gameScene.gw5 #quickBuild::before{content:'กองกำลังผู้พิทักษ์';position:absolute;top:-27px;left:2px;color:#d5c59f;font-size:11px;letter-spacing:.06em;}
+ #gameScene.gw5 #quickBuild::after{content:'เลือกป้อม → คลิกจุดสร้างบนสนาม';position:absolute;top:-25px;right:2px;color:#93b4b1;font-size:10px;}
+ #gameScene.gw5 #quickBuild button{display:grid!important;grid-template-columns:45px minmax(0,1fr)!important;grid-template-rows:49px 20px 17px!important;align-content:center!important;align-items:center!important;text-align:left!important;padding:4px 7px!important;gap:0 4px!important;position:relative;border:1px solid #c9c4a4!important;border-radius:11px!important;background:linear-gradient(145deg,#f0e8d1,#d8d9bd)!important;box-shadow:inset 0 1px #fff9e1,0 3px 0 #516051!important;overflow:visible!important;color:#243a35!important;}
+ #gameScene.gw5 #quickBuild button:hover:not(:disabled){transform:translateY(-3px)!important;background:linear-gradient(145deg,#fff4db,#d8ead0)!important;border-color:#e4ffca!important;box-shadow:0 5px 15px #0005!important}
+ #gameScene.gw5 #quickBuild button.active{background:linear-gradient(145deg,#d6f5cf,#abd7b7)!important;border-color:#daffc9!important;box-shadow:inset 0 0 0 2px #477f62,0 0 0 2px #b4e9ba!important}
+ #gameScene.gw5 #quickBuild .quickTowerArt{grid-column:1/3!important;grid-row:1!important;justify-self:center;width:58px!important;height:55px!important;margin:0!important;filter:drop-shadow(0 3px 2px #34443766)!important;transition:transform .16s!important}
+ #gameScene.gw5 #quickBuild small{grid-column:1/3!important;grid-row:2!important;align-self:center!important;text-align:center!important;font-size:10px!important;font-weight:600!important;color:#263e39!important;line-height:1.4!important;margin:0!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;letter-spacing:-.3px!important;}
+ #gameScene.gw5 #quickBuild button>span:not(.towerTypeQuota):not(.gwRole){grid-column:1!important;grid-row:3!important;align-self:center!important;font:700 12px 'Chakra Petch',sans-serif!important;color:#795622!important;margin:0!important;}
+ #gameScene.gw5 #quickBuild .towerTypeQuota{position:static!important;grid-row:3!important;grid-column:2!important;justify-self:end;color:#647464!important;background:transparent!important;font-size:9px!important;padding:0!important;line-height:1!important;}
+ #gameScene.gw5 #quickBuild .gwRole{display:none!important}
+ #gameScene.gw5 #quickBuild button.gvPoor{filter:saturate(.45) brightness(.85)!important}
+ #gameScene.gw5 .battlecontrols{position:absolute!important;right:36px!important;left:auto!important;top:auto!important;bottom:37px!important;transform:none!important;width:212px!important;max-width:none!important;height:133px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;z-index:23!important;display:flex!important;flex-direction:column;align-items:stretch;gap:7px!important;}
+ #gameScene.gw5 .wavestatus{display:flex!important;gap:7px!important;font-size:10px!important;height:22px;}
+ #gameScene.gw5 .wavestatus strong{font-size:9px!important;letter-spacing:.02em!important;color:#b9d9cc}
+ #gameScene.gw5 .wavestatus small{display:none!important}
+ #gameScene.gw5 .actions{display:grid!important;grid-template-columns:42px 44px 1fr!important;gap:6px!important;width:100%;}
+ #gameScene.gw5 .actions button{min-height:36px!important;height:36px!important;min-width:0!important;width:auto!important;padding:4px!important;font-size:12px!important;}
+ #gameScene.gw5 .actions :is(#pauseBtn,#speedBtn){width:auto!important;}
+ #gameScene.gw5 .actions #autoWaveBtn{height:36px!important;min-width:0!important;justify-content:center;gap:4px!important;}
+ #gameScene.gw5 .actions #autoWaveBtn .gwIcon{width:18px;height:18px}
+ #gameScene.gw5 .actions #autoWaveBtn .hudButtonLabel{font-size:9px!important;}
+ #gameScene.gw5 .actions #startBtn{grid-column:1/-1!important;height:48px!important;min-height:48px!important;font-size:15px!important;letter-spacing:.02em!important;border-radius:8px 14px!important;margin-top:2px;}
+ #gameScene.gw5 .actions #pauseBtn .gwIcon{width:20px;height:20px}
+ #gameScene.gw5 .messagebar{bottom:164px!important;left:calc(var(--gw-left-area)/2 + 20px)!important;max-width:calc(var(--gw-left-area) - 90px)!important;transform:translateX(-50%)!important;min-height:25px!important;height:auto!important;max-height:46px!important;background:#102933ed!important;border:1px solid #617d76!important;box-shadow:0 4px 10px #0004!important;border-radius:20px!important;padding:5px 15px!important;font-size:11px!important;z-index:23!important;}
+ #gameScene.gw5 .messagebar p{white-space:normal!important;line-height:1.6!important;}
+ #gameScene.gw5 #hudToggle{right:auto!important;left:25px!important;bottom:195px!important;width:74px!important;height:31px!important;font-size:9px!important;min-height:0!important;z-index:22!important;}
+ #gameScene.gw5 #floatingDps{top:105px!important;right:283px!important;max-height:calc(100dvh - 310px)!important;width:300px!important;z-index:28!important;}
+ #gameScene.gw5 #petCompanion{left:22px!important;bottom:234px!important;width:120px!important;top:auto!important;z-index:22!important;}
+ #gameScene.gw5 #petFace{height:90px!important;min-height:0!important;}
+ #gameScene.gw5 #petCompanion.pet-empty #petFace{height:28px!important;}
+ #gameScene.gw5 #auraTooltip{bottom:210px!important;z-index:29!important;}
+ #gameScene.gw5 .pauseveil{z-index:6!important;}
+ #gameScene.gw5 .loadlabel{z-index:30!important;}
+ #gameScene.gw5 #gwStageDivider{position:absolute;left:20px;right:20px;top:78px;height:1px;background:linear-gradient(90deg,#bca77966,#82a29155 70%,#bca77966);z-index:3;pointer-events:none}
+}
+@media(min-width:1101px) and (min-height:601px) and (max-height:790px){
+ #gameScene.gw5 #championHud{top:569px!important;height:40px!important;}
+ #gameScene.gw5 #championHud .championHeading{display:none!important;}
+ #gameScene.gw5 #rankHud{top:518px!important;height:42px!important;}
+ #gameScene.gw5 #gwSkillLabel{top:414px!important;}
+ #gameScene.gw5 #utilityRail{top:436px!important;bottom:180px!important;}
+ #gameScene.gw5 #skillBelt button{height:70px!important;min-height:70px!important;}
+ #gameScene.gw5 #skillBelt img{width:30px!important;height:30px!important;}
+ #gameScene.gw5 #nodeEarnHud{top:350px!important;height:53px!important;}
+ #gameScene.gw5 #cockpitDock{top:142px!important;gap:5px!important;}
+ #gameScene.gw5 #cockpitDock button{height:48px!important;min-height:48px!important;}
+ #gameScene.gw5 #cockpitDock #skillShopBtn{height:38px!important;min-height:38px!important;}
+ #gameScene.gw5 #rankHud,#gameScene.gw5 #championHud{display:none!important;}
+}
+@media(min-width:1101px) and (max-width:1330px) and (min-height:601px){
+ #gameScene.gw5 .fieldhead{left:48%!important;width:390px!important;}
+ #gameScene.gw5 .resourcePlaque{padding:7px 9px!important;gap:5px!important;}
+ #gameScene.gw5 .resourcePlaque strong{font-size:18px!important;}
+ #gameScene.gw5 .masthead .iconbtn{width:32px!important;height:34px!important;}
+ #gameScene.gw5 #quickBuild{gap:5px!important;padding:6px!important;}
+ #gameScene.gw5 #quickBuild small{font-size:8.5px!important;letter-spacing:-.4px!important;}
+}
+@media(max-width:1100px),(max-height:600px){
+ #gameScene.gw5 :is(#gwCommandBack,#gwCommandTitle,#gwSkillLabel,#gwMapCaption,#gwStageDivider){display:none!important;}
+ #gameScene.gw5 .modal{padding:8px!important;}
+ #gameScene.gw5 .modal>:is(div,section,form){padding:18px!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;border-radius:14px!important;}
+ #gameScene.gw5 .modal h2{font-size:20px!important;}
+ #gameScene.gw5 .accountBox{grid-template-columns:180px minmax(0,1fr)!important;gap:20px!important;}
+ #gameScene.gw5 .gwLoginHero::before{font-size:75px!important;}
+ #gameScene.gw5 .gwLoginHero::after{font-size:22px!important;}
+ #gameScene.gw5.phone-ui .fieldhead{background:none!important;border:0!important;box-shadow:none!important;}
+ #gameScene.gw5.phone-ui .resourcePlaque{background:#16313c!important;background-image:none!important;border:1px solid #6e8c80!important;border-radius:9px!important;filter:none!important;gap:5px!important;padding:3px 8px!important;}
+ #gameScene.gw5.phone-ui .resourcePlaque strong{font-size:17px!important;margin:0!important;color:#f2dfb7!important;}
+ #gameScene.gw5.phone-ui .resourcePlaque small{position:static!important;padding:0!important;font-size:9px!important;margin:0!important;color:#b0cbc7!important;}
+ #gameScene.gw5.phone-ui .resourcePlaque .corehealth{height:3px!important;}
+ #gameScene.gw5.phone-ui .battlecontrols{background:#152f3af5!important;border:1px solid #657e76!important;border-radius:12px!important;}
+ #gameScene.gw5.phone-ui #cockpitDock button{flex-direction:column!important;gap:4px!important;}
+ #gameScene.gw5.phone-ui #cockpitDock .gwIcon{width:27px;height:27px;}
+ #gameScene.gw5.phone-ui #cockpitDock .gwIconWrap{background:none}
+ #gameScene.gw5.phone-ui #mobileBar button{border-left:3px solid #a6ceac!important;background:#1c3842!important;}
+ #gameScene.gw5.phone-ui #nodeEarnHud{background:#21443d!important;}
+ #gameScene.gw5.phone-ui #mobileTray{background:#16303df7!important;border:1px solid #a0b39a!important;border-radius:15px!important;box-shadow:0 16px 60px #0008!important;}
+ #gameScene.gw5.phone-ui .treebox .nodeAtlasLayout{grid-template-columns:110px minmax(0,1fr)!important;gap:9px!important;}
+ #gameScene.gw5.phone-ui .treecontent{grid-template-columns:minmax(0,1fr) 190px!important;gap:10px!important;}
+ #gameScene.gw5.phone-ui .forgeInspector{grid-template-columns:180px minmax(0,1fr)!important;gap:12px!important;}
+ #gameScene.gw5.phone-ui .forgePortrait{height:120px!important;}
+ #gameScene.gw5.phone-ui .forgePortrait .profileicon{height:110px!important;width:110px!important;}
+ #gameScene.gw5 #buildPanel .arsenal{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;}
+ #gameScene.gw5 .towerchoice{grid-template-columns:44px minmax(0,1fr)!important;padding:7px!important;gap:5px!important;min-height:90px!important;}
+ #gameScene.gw5 .towerchoice .towericon{width:44px!important;height:60px!important;}
+}
+@media(max-width:600px){
+ #gameScene.gw5 .accountBox{display:block!important;background:#1a3440!important;}
+ #gameScene.gw5 .gwLoginHero{padding:0!important;margin:0 0 18px!important;}
+ #gameScene.gw5 .gwLoginHero::before{display:none!important;}
+ #gameScene.gw5 .gwLoginTag{display:none!important;}
+ #gameScene.gw5 .difficultychoices{grid-template-columns:1fr;}
+ #gameScene.gw5 .difficultychoices button{min-height:80px!important;flex-direction:row;align-items:center;padding:13px!important;}
+ #gameScene.gw5 #buildPanel .arsenal{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media(prefers-reduced-motion:reduce){#gameScene.gw5 *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+
+/* Finishing: restrained etched details, stronger typography and shorter utility areas. */
+#gameScene.gw5 .modal h2::after{content:'';display:block;width:44px;height:2px;background:linear-gradient(90deg,#ddc188,#98cab1);margin-top:7px;}
+#gameScene.gw5 .modal .towerprofile h2::after{margin-left:auto;margin-right:auto;}
+#gameScene.gw5 .modal .modalheading h2::after{display:none;}
+#gameScene.gw5.mobile-game :is(#gwAccountButton,#gwRecordsButton){display:none!important;}
+#gameScene.gw5.mobile-game #mobileTray{background:#16303df7!important;border:1px solid #819f92!important;border-radius:15px!important;box-shadow:0 16px 60px #0008!important;scrollbar-color:#819c91 #122933!important;scrollbar-width:thin;}
+#gameScene.gw5.mobile-game .resourcePlaque{background:#16313c!important;background-image:none!important;filter:none!important;border:1px solid #728c82!important;border-radius:10px!important;}
+#gameScene.gw5.mobile-game #cockpitDock{background:#102a35!important;border:1px solid #58756f!important;border-radius:12px!important;}
+#gameScene.gw5.mobile-game #cockpitDock .gwIconWrap{background:none;}
+#gameScene.gw5.mobile-game #cockpitDock .gwIcon{width:27px;height:27px;}
+#gameScene.gw5.mobile-game #quickBuild .gwRole{display:none!important;}
+#gameScene.gw5 .gwDisplaySettings{margin-top:20px;border-top:1px solid #55716d77;padding-top:15px;font-size:12px;color:#b6ceca;}
+#gameScene.gw5 .gwDisplaySettings summary{cursor:pointer;min-height:28px;padding:4px 0;}
+#gameScene.gw5 .gwDisplaySettings .motionControls{margin-top:12px;background:#132b36!important;border:1px solid #48666c!important;border-radius:12px!important;padding:15px!important;}
+#gameScene.gw5 :is(.socketDrillInventory,.targetSettings,.forgeSectionTitle,.evolutionsection,.forgeBand){background:#17323c!important;border-color:#55716e!important;color:#e8d6ae!important;}
+#gameScene.gw5 :is(.nodedetail,.treezoom,.autoNodePanel,.nodeExplanation article,.nodeAffectedGrid article,.nodeExample,.nodeRequirements,.nodeExampleNote){background:#142e39!important;border-color:#58776f!important;color:#cadcd5!important;border-radius:10px;}
+#gameScene.gw5 .nodedetail{padding:12px!important;scrollbar-color:#829f91 #142b36!important;}
+#gameScene.gw5 .nodeExample{background:#0b242f!important;padding:12px!important;}
+#gameScene.gw5 .treezoom{padding:8px!important;}
+#gameScene.gw5 #constellation .nodeCard{fill:#1b3742!important;stroke:#627c79!important;}
+#gameScene.gw5 #constellation .node.available .nodeCard{fill:#26493f!important;stroke:#9ac9ad!important;}
+#gameScene.gw5 #constellation .node.selected .nodeCard{fill:#36564a!important;stroke:#f2d28d!important;stroke-width:2.5px!important;}
+#gameScene.gw5 #constellation .node.owned .nodeCard{fill:#386a53!important;stroke:#bcf3c8!important;}
+#gameScene.gw5 #constellation .nodeCardLabel{fill:#e8eee0!important;}
+#gameScene.gw5 :is(.socketDrillInventory small,.targetSettings small){color:#abc3c2!important;}
+#gameScene.gw5 :is(.forgeHero,.forgeBench,#cockpitBody,.handbookContent,#handbookNav){scrollbar-color:#819c91 #122933!important;scrollbar-width:thin;}
+#gameScene.gw5 .forgeHero .towerprofile{justify-content:center!important;}
+#gameScene.gw5 #scoresmodal #championHud{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:auto!important;min-height:62px;display:block!important;padding:12px 16px!important;margin-bottom:15px;aspect-ratio:auto!important;background:#17343c!important;border:1px solid #718f80!important;border-radius:12px!important;filter:none!important;text-align:left;}
+#gameScene.gw5 #scoresmodal #championHud :is(.championFrame,.championCrownGlow){display:none!important;}
+#gameScene.gw5 #scoresmodal #championHud .championText{position:static!important;inset:auto!important;transform:none!important;padding:0!important;width:auto!important;display:flex!important;align-items:flex-start!important;text-align:left!important;}
+#gameScene.gw5 #scoresmodal #championHud .championName{font-size:14px!important;line-height:1.7!important;text-shadow:none!important;}
+#gameScene.gw5 #scoresmodal #championHud .championHeading{font-size:10px!important;}
+#gameScene.gw5 #scoresmodal #championHud .championScore{display:none!important;}
+@media(min-width:1101px) and (min-height:601px){
+ #gameScene.gw5::before{background:radial-gradient(ellipse at 42% 48%,#21433f66,transparent 65%),radial-gradient(ellipse at 2% 50%,#25483d44,transparent 35%),linear-gradient(135deg,#142b35,#0b1822)!important;}
+ #gameScene.gw5 #gwMapCaption{top:91px!important;left:27px!important;max-width:120px;}
+ #gameScene.gw5 #gwMapCaption b{font-size:11px;}
+ #gameScene.gw5 #gwMapCaption span{font-size:7px;line-height:1.6;}
+ #gameScene.gw5 .messagebar{bottom:142px!important;max-width:calc(var(--gw-left-area) - 300px)!important;background:#102933f7!important;font-size:10px!important;}
+ #gameScene.gw5 #wavebanner{left:calc(var(--gw-left-area)/2 + 20px)!important;top:150px!important;}
+ #gameScene.gw5 #quickBuild::before,#gameScene.gw5 #quickBuild::after{top:-19px!important;font-size:9px!important;}
+ #gameScene.gw5 #gwCommandBack{background:radial-gradient(ellipse at 80% 0,#5a7c6333,transparent 40%),linear-gradient(165deg,#233d48,#152c38 60%,#112632)!important;}
+ #gameScene.gw5 #gwCommandBack::after{content:'◇';position:absolute;right:10px;bottom:153px;left:10px;text-align:center;color:#adc3a45c;font:20px Georgia;border-bottom:1px solid #809a7c44;line-height:28px;}
+ #gameScene.gw5 #rankHud{top:auto!important;bottom:203px!important;}
+ #gameScene.gw5 #utilityRail{bottom:260px!important;}
+}
+@media(min-width:1101px) and (min-height:601px) and (max-height:790px){
+ #gameScene.gw5 #utilityRail{bottom:180px!important;}
+}
+@media(min-width:1101px) and (max-width:1330px){#gameScene.gw5 #gwMapCaption span{display:none!important;}#gameScene.gw5 #gwMapCaption{max-width:85px;}#gameScene.gw5 #gwMapCaption b{font-size:9px;}}
+@media(min-width:1101px) and (min-height:601px) and (max-height:690px){
+ #gameScene.gw5 #cockpitDock{top:140px!important;gap:4px!important;}
+ #gameScene.gw5 #cockpitDock button{height:44px!important;min-height:44px!important;}
+ #gameScene.gw5 #cockpitDock #skillShopBtn{height:32px!important;min-height:32px!important;}
+ #gameScene.gw5 #nodeEarnHud{top:326px!important;height:43px!important;padding:6px 10px!important;}
+ #gameScene.gw5 #gwSkillLabel{top:379px!important;font-size:9px!important;}
+ #gameScene.gw5 #utilityRail{top:397px!important;bottom:140px!important;}
+ #gameScene.gw5 #skillBelt button{height:58px!important;min-height:58px!important;}
+ #gameScene.gw5 #skillBelt img{height:24px!important;width:24px!important;}
+ #gameScene.gw5 .gwSkillName{font-size:8px!important;}
+ #gameScene.gw5 .battlecontrols{bottom:31px!important;height:110px!important;}
+ #gameScene.gw5 .wavestatus{height:13px!important;}
+ #gameScene.gw5 .actions #startBtn{height:44px!important;min-height:44px!important;}
+ #gameScene.gw5 #gwCommandBack::after{display:none;}
+}
+
+/* User refinements: original logo, painted image icons, edge-to-edge battlefield. */
+#gameScene.gw5{background-image:var(--gw-original-scene)!important;background-size:cover!important;background-position:center!important;}
+#gameScene.gw5::before{background:linear-gradient(#061a2677,transparent 17%,transparent 77%,#061a2688)!important;z-index:3!important;}
+#gameScene.gw5 .gwIcon.gwPainted{display:block;object-fit:contain;fill:initial;stroke:initial;filter:drop-shadow(0 2px 2px #0006);}
+#gameScene.gw5 .gwLoginHero::before,#gameScene.gw5 .gwLoginHero::after{display:none!important;content:none!important;}
+#gameScene.gw5 .gwLoginLogo{display:block!important;width:100%!important;height:auto!important;max-width:300px;max-height:190px;object-fit:contain;filter:drop-shadow(0 5px 8px #0008);}
+#gameScene.gw5 .gwLoginTag{margin-top:12px!important;}
+#gameScene.gw5 .resourceicon img{display:block;width:40px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 2px #0007);}
+#gameScene.gw5 .forgeModal #cockpitTitle::before{content:''!important;background:url('./assets/ui/painted-icons/tower.webp') center/contain no-repeat!important;width:44px!important;height:44px!important;border:0!important;box-shadow:none!important;border-radius:0!important;}
+#gameScene.gw5 .gwIconWrap{background:none!important;}
+@media(min-width:1101px) and (min-height:601px){
+ #gameScene.gw5>#map{border:0!important;border-radius:0!important;box-shadow:none!important;mask-image:none!important;-webkit-mask-image:none!important;}
+ #gameScene.gw5 .masthead{top:4px!important;left:16px!important;right:16px!important;height:84px!important;align-items:flex-start!important;}
+ #gameScene.gw5 .wordmark .gameLogo{width:192px!important;height:94px!important;object-fit:contain;display:block;filter:drop-shadow(0 3px 5px #000a);}
+ #gameScene.gw5 .masthead nav{margin-top:14px!important;}
+ #gameScene.gw5 .masthead .gwIcon.gwPainted{width:32px!important;height:32px!important;}
+ #gameScene.gw5 .masthead .iconbtn{background:#122b35dc!important;border:1px solid #758a7c99!important;}
+ #gameScene.gw5 .resourcePlaque{background:#152e39ed!important;padding:6px 10px!important;gap:10px!important;}
+ #gameScene.gw5 .resourcePlaque .resourceicon{width:39px!important;height:42px!important;}
+ #gameScene.gw5 .fieldhead{left:50%!important;}
+ #gameScene.gw5 #gwStageDivider,#gameScene.gw5 #gwMapCaption{display:none!important;}
+ #gameScene.gw5 #gwCommandBack{right:auto!important;left:14px!important;top:137px!important;bottom:auto!important;width:192px!important;height:308px!important;border-radius:16px!important;background:linear-gradient(160deg,#23414aec,#102a36f0)!important;box-shadow:0 6px 20px #0005,inset 0 0 0 4px #12263277!important;}
+ #gameScene.gw5 #gwCommandBack::after{display:none!important;}
+ #gameScene.gw5 #gwCommandTitle{left:28px!important;right:auto!important;top:150px!important;width:165px!important;}
+ #gameScene.gw5 #gwCommandTitle strong{font-size:13px!important;}
+ #gameScene.gw5 #gwCommandTitle small{display:none!important;}
+ #gameScene.gw5 #cockpitDock{left:26px!important;right:auto!important;top:179px!important;width:168px!important;gap:5px!important;}
+ #gameScene.gw5 #cockpitDock button{height:47px!important;min-height:47px!important;padding:3px!important;gap:3px!important;border-radius:9px!important;background:linear-gradient(145deg,#304d57f0,#1a3542f0)!important;}
+ #gameScene.gw5 #cockpitDock button>span:last-child{font-size:10px!important;line-height:1.4!important;}
+ #gameScene.gw5 #cockpitDock .gwIconWrap{width:33px!important;height:35px!important;}
+ #gameScene.gw5 #cockpitDock .gwIcon.gwPainted{width:34px!important;height:34px!important;}
+ #gameScene.gw5 #cockpitDock #skillShopBtn{height:36px!important;min-height:36px!important;}
+ #gameScene.gw5 #skillShopBtn img{height:32px!important;width:32px!important;}
+ #gameScene.gw5 #nodeEarnHud{left:26px!important;right:auto!important;top:384px!important;width:168px!important;height:47px!important;padding:7px 9px!important;}
+ #gameScene.gw5 #nodeEarnHud strong{font-size:10px!important;}
+ #gameScene.gw5 #nodeEarnHud small{font-size:8px!important;}
+ #gameScene.gw5 #rankHud{display:flex!important;left:16px!important;right:auto!important;top:98px!important;bottom:auto!important;width:188px!important;height:31px!important;padding:4px 8px!important;background:#102c36ed!important;border-radius:9px!important;}
+ #gameScene.gw5 #rankHud>span:last-child{flex-direction:row!important;align-items:center!important;gap:7px!important;}
+ #gameScene.gw5 #rankHud #hudIdentity{font-size:9px!important;max-width:85px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+ #gameScene.gw5 #rankHud #rankPosition{font-size:8px!important;}
+ #gameScene.gw5 #rankHud .rankCrest{width:20px!important;height:23px;display:block;background:url('./assets/ui/painted-icons/build.webp') center/contain no-repeat;color:transparent!important;font-size:0!important;}
+ #gameScene.gw5 #gwSkillLabel{top:113px!important;right:17px!important;left:auto!important;width:75px!important;font-size:10px!important;text-align:center;}
+ #gameScene.gw5 #utilityRail{right:16px!important;left:auto!important;top:140px!important;bottom:auto!important;width:76px!important;height:268px!important;overflow:visible!important;}
+ #gameScene.gw5 #skillBelt{display:flex!important;flex-direction:column!important;gap:6px!important;}
+ #gameScene.gw5 #skillBelt button{height:82px!important;min-height:82px!important;background:#18323fed!important;}
+ #gameScene.gw5 #skillBelt img{width:40px!important;height:40px!important;}
+ #gameScene.gw5 #quickBuild{left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:75px!important;width:min(1050px,calc(100vw - 270px))!important;height:88px!important;padding:5px!important;gap:6px!important;background:linear-gradient(180deg,#2b4348eb,#182f3af2)!important;}
+ #gameScene.gw5 #quickBuild button{grid-template-rows:39px 17px 14px!important;padding:2px 6px!important;gap:0 3px!important;}
+ #gameScene.gw5 #quickBuild .quickTowerArt{height:44px!important;width:48px!important;}
+ #gameScene.gw5 #quickBuild small{font-size:9px!important;}
+ #gameScene.gw5 #quickBuild::before,#gameScene.gw5 #quickBuild::after{top:-22px!important;}
+ #gameScene.gw5 .battlecontrols{left:50%!important;right:auto!important;bottom:12px!important;transform:translateX(-50%)!important;width:auto!important;max-width:calc(100vw - 400px)!important;height:50px!important;min-height:0!important;display:flex!important;flex-direction:row!important;padding:5px 9px!important;background:#122c38f2!important;border:1px solid #7d9182!important;border-radius:13px!important;box-shadow:0 4px 16px #0007!important;}
+ #gameScene.gw5 .wavestatus{display:none!important;}
+ #gameScene.gw5 .actions{display:flex!important;flex-direction:row!important;width:auto!important;gap:7px!important;}
+ #gameScene.gw5 .actions button{height:38px!important;min-height:38px!important;min-width:42px!important;padding:4px 10px!important;}
+ #gameScene.gw5 .actions #startBtn{height:38px!important;min-height:38px!important;min-width:156px!important;font-size:13px!important;grid-column:auto!important;margin:0!important;}
+ #gameScene.gw5 .actions #autoWaveBtn{height:38px!important;min-height:38px!important;min-width:112px!important;}
+ #gameScene.gw5 .actions .gwIcon.gwPainted{width:31px!important;height:31px!important;}
+ #gameScene.gw5 .messagebar{left:50%!important;bottom:192px!important;max-width:min(750px,calc(100vw - 460px))!important;background:#102933f2!important;}
+ #gameScene.gw5 #hudToggle{left:auto!important;right:16px!important;bottom:15px!important;width:80px!important;height:32px!important;}
+ #gameScene.gw5 #floatingDps{right:110px!important;top:126px!important;max-height:calc(100dvh - 300px)!important;}
+ #gameScene.gw5 #petCompanion{bottom:180px!important;}
+ #gameScene.gw5 #wavebanner{left:50%!important;top:145px!important;}
+ #gameScene.gw5 .maptop{right:110px!important;top:104px!important;}
+}
+@media(min-width:1101px) and (max-width:1330px){#gameScene.gw5 .wordmark .gameLogo{width:160px!important;height:86px!important;}#gameScene.gw5 .masthead .iconbtn{width:31px!important;height:34px!important;}#gameScene.gw5 .masthead .gwIcon.gwPainted{width:28px!important;height:28px!important;}#gameScene.gw5 #quickBuild{width:calc(100vw - 240px)!important;}#gameScene.gw5 #quickBuild small{font-size:8.5px!important;}
+ #gameScene.gw5 #gwCommandBack{width:102px!important;height:342px!important;}
+ #gameScene.gw5 #gwCommandTitle{left:25px!important;width:82px!important;top:150px!important;}
+ #gameScene.gw5 #gwCommandTitle strong{font-size:10px!important;}
+ #gameScene.gw5 #cockpitDock{left:24px!important;top:174px!important;width:82px!important;grid-template-columns:1fr!important;gap:4px!important;}
+ #gameScene.gw5 #cockpitDock button{height:40px!important;min-height:40px!important;}
+ #gameScene.gw5 #cockpitDock button>span:last-child{font-size:9px!important;}
+ #gameScene.gw5 #cockpitDock #skillShopBtn{height:32px!important;min-height:32px!important;}
+ #gameScene.gw5 #nodeEarnHud{left:50%!important;right:auto!important;top:79px!important;transform:translateX(-50%)!important;width:260px!important;height:36px!important;padding:4px 10px!important;}
+ #gameScene.gw5 #nodeEarnHud .nodeEarnTrack{margin-top:4px!important;}
+}
