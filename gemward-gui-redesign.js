@@ -75,6 +75,27 @@ let dialog=null,returnFocus=null;
 function dialogChanged(){const next=[...scene.querySelectorAll('.modal.show')].filter(e=>!e.hidden).at(-1)||null;if(next===dialog)return;if(next){if(!dialog)returnFocus=document.activeElement;dialog=next;requestAnimationFrame(()=>{const focus=next.querySelector('button[id^=close],.closebtn,input:not([type=password]),button:not(:disabled)');focus?.focus({preventScroll:true});});}else{dialog=null;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;}}
 const observer=new MutationObserver(dialogChanged);scene.querySelectorAll('.modal').forEach(m=>observer.observe(m,{attributes:true,attributeFilter:['class','hidden']}));
 document.addEventListener('keydown',e=>{if(e.key==='Tab'&&dialog){const all=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]')].filter(e=>e.getClientRects().length&&!e.closest('[hidden]'));if(!all.length)return;const first=all[0],last=all.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+// One normal-flow rail keeps commands, Node progress and an equipped companion apart.
+// display:contents below the desktop breakpoint preserves the original touch layout.
+const commandRail=document.createElement('aside');commandRail.id='gwCommandRail';commandRail.setAttribute('aria-label','กองบัญชาการและสหาย');
+const commandPanel=document.createElement('div');commandPanel.id='gwCommandPanel';
+scene.append(commandRail);commandRail.append(commandPanel);
+for(const id of ['gwCommandBack','gwCommandTitle','nodeEarnHud']){const node=el(id);if(node)commandPanel.append(node);}
+let commandLayoutFrame=0;
+function syncCommandRail(){
+ commandLayoutFrame=0;
+ if(!matchMedia('(min-width:1101px) and (min-height:601px)').matches)return;
+ const dock=el('cockpitDock'),pet=el('petCompanion');
+ if(dock&&dock.parentElement!==commandPanel)commandPanel.insertBefore(dock,el('nodeEarnHud'));
+ if(pet&&pet.parentElement!==commandRail)commandRail.append(pet);
+}
+function scheduleCommandRail(){if(!commandLayoutFrame)commandLayoutFrame=requestAnimationFrame(syncCommandRail);}
+// The original mobile adapters restore these nodes to scene anchors on resize.
+// Run after those adapters and leave their touch tray ownership unchanged.
+window.addEventListener('resize',scheduleCommandRail);
+document.addEventListener('fullscreenchange',scheduleCommandRail);
+new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.id==='cockpitDock'||n.id==='petCompanion')))scheduleCommandRail();}).observe(scene,{childList:true});
+syncCommandRail();
 // Public read-only diagnostics used by the QA checklist.
 window.GEMWARD_GUI={name:'Moonlit Expedition',camera:()=>{const r=el('map').getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};}};
 dialogChanged();
