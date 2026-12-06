@@ -30,6 +30,24 @@ for(const b of el('cockpitDock').querySelectorAll('[data-dock]')){
 const shop=el('skillShopBtn');
 const tools={helpBtn:'book',handbookBtn:'book',musicButton:'music',soundBtn:'sound',settingsBtn:'settings',fullscreenBtn:'fullscreen'};
 for(const [id,key]of Object.entries(tools)){const b=el(id);if(b)b.innerHTML=icon(key);}
+// One audio entry point; music and game effects still have independent controls.
+const audioButton=el('musicButton'),effectsSource=el('soundBtn'),audioPanel=el('musicPanel');
+if(audioButton&&effectsSource&&audioPanel){
+ effectsSource.hidden=true;effectsSource.setAttribute('aria-hidden','true');effectsSource.tabIndex=-1;
+ audioButton.title='เสียงและเพลง';audioButton.dataset.gwTip='เสียงและเพลง · ตั้งค่าเพลงประกอบและเสียงเอฟเฟกต์';audioButton.setAttribute('aria-controls','musicPanel');
+ const heading=audioPanel.querySelector('header b');if(heading)heading.textContent='เสียงและเพลง';
+ const effects=document.createElement('div');effects.className='gwAudioEffects';
+ const effectsToggle=document.createElement('button');effectsToggle.id='gwEffectsToggle';effectsToggle.type='button';
+ effects.append(effectsToggle);audioPanel.querySelector('.musicControls').after(effects);
+ function syncEffects(){const enabled=!!sound;effectsToggle.textContent='เสียงเอฟเฟกต์: '+(enabled?'เปิด':'ปิด');effectsToggle.setAttribute('aria-pressed',String(enabled));}
+ effectsToggle.onclick=()=>effectsSource.click();effectsSource.addEventListener('click',syncEffects);audioButton.addEventListener('click',syncEffects);syncEffects();
+ function syncAudioLabel(){if(audioButton.getAttribute('aria-label')!=='เสียงและเพลง')audioButton.setAttribute('aria-label','เสียงและเพลง');audioButton.setAttribute('aria-expanded',String(!audioPanel.hidden));}
+ new MutationObserver(syncAudioLabel).observe(audioButton,{attributes:true,attributeFilter:['aria-label']});
+ new MutationObserver(syncAudioLabel).observe(audioPanel,{attributes:true,attributeFilter:['hidden']});syncAudioLabel();
+ // Keep the mobile tray consistent with the single desktop audio button.
+ scene.querySelectorAll('[data-phone="music"]').forEach(b=>b.textContent='เสียงและเพลง');
+ scene.querySelectorAll('[data-phone="sound"]').forEach(b=>b.hidden=true);
+}
 const mast=scene.querySelector('.masthead');
 // Keep the original embedded game logo intact, including its click handler.
 const logo=mast.querySelector('.gameLogo');if(logo&&scene.querySelector('.gwLoginLogo'))scene.querySelector('.gwLoginLogo').src=logo.src;
