@@ -3290,4 +3290,4 @@ const css=document.createElement('style');css.textContent=`
 const startBefore=startWave;startWave=function(...a){const r=startBefore.apply(this,a);$('wavebanner').classList.toggle('boss',GW_BALANCE.isBoss(game.wave));return r;};$('startBtn').onclick=()=>startWave();
 const uiBefore=ui;ui=function(...a){const r=uiBefore.apply(this,a);for(const b of quick.querySelectorAll('[data-quick]'))b.classList.toggle('gvPoor',game.gold<game.buildPrice(b.dataset.quick));return r;};ui(true);
 })();
-</script><script src="./gemward-gui-redesign.js?v=5"></script></body></html>
+</script><script src="./gemward-gui-redesign.js?v=5"></script><script src="./gemward-admin-panel.js?v=2"></script></body></html>
