@@ -1,0 +1,9 @@
+name = "gemward-api"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gemward"
+database_id = "13f57798-27e8-4f5e-936d-44891ed928c4"
+migrations_dir = "migrations"
