@@ -439,3 +439,697 @@
 #gameScene.gw5 .masthead #soundBtn,#gameScene.gw5 [data-phone="sound"]{display:none!important;}
 #gameScene.gw5 #musicPanel .gwAudioEffects{border-top:1px solid #78918d55;margin-top:11px;padding-top:11px;}
 #gameScene.gw5 #musicPanel #gwEffectsToggle{width:100%;min-height:40px;font-size:12px;padding:8px 12px!important;}
+
+/* ==========================================================================
+   GEMWARD — EMERALD BASTION FANTASY UI/UX ARTWORK OVERHAUL
+   Tactile carved stone, burnished antique gold, parchment tower cards,
+   illustrated sanctuary backdrop, and painterly difficulty crests.
+   ========================================================================== */
+:root{
+ --gw-gold-hi:#fff0c2;
+ --gw-gold:#dfba6f;
+ --gw-gold-mid:#b68842;
+ --gw-gold-deep:#5e4017;
+ --gw-jade-hi:#9ef7cf;
+ --gw-jade:#49c793;
+ --gw-jade-deep:#123438;
+ --gw-stone-dark:#0b1920;
+ --gw-stone-mid:#142b33;
+ --gw-crimson:#ef8e84;
+ --gw-art-stone:url('./assets/ui/art/hud-stone-texture.webp');
+ --gw-art-parchment:url('./assets/ui/art/parchment-card-texture.webp');
+ --gw-art-login:url('./assets/ui/art/login-backdrop.webp');
+ --gw-art-corner-tl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M3 37V11C3 6.5 6.5 3 11 3h26' fill='none' stroke='%23dfba6f' stroke-width='1.6' stroke-opacity='.75'/%3E%3Cpath d='M7 26V13C7 9.7 9.7 7 13 7h13' fill='none' stroke='%239ef7cf' stroke-width='1' stroke-opacity='.42'/%3E%3Cpath d='M11 6l5 5-5 5-5-5z' fill='%2349c793' stroke='%23fff0c2' stroke-width='1'/%3E%3C/svg%3E");
+ --gw-art-corner-tr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M37 37V11c0-4.5-3.5-8-8-8H3' fill='none' stroke='%23dfba6f' stroke-width='1.6' stroke-opacity='.75'/%3E%3Cpath d='M33 26V13c0-3.3-2.7-6-6-6H14' fill='none' stroke='%239ef7cf' stroke-width='1' stroke-opacity='.42'/%3E%3Cpath d='M29 6l5 5-5 5-5-5z' fill='%2349c793' stroke='%23fff0c2' stroke-width='1'/%3E%3C/svg%3E");
+ --gw-art-corner-bl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M3 3v26c0 4.5 3.5 8 8 8h26' fill='none' stroke='%23dfba6f' stroke-width='1.6' stroke-opacity='.65'/%3E%3Cpath d='M11 24l5 5-5 5-5-5z' fill='%23dfba6f' fill-opacity='.55' stroke='%23fff0c2' stroke-width='.9'/%3E%3C/svg%3E");
+ --gw-art-corner-br:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M37 3v26c0 4.5-3.5 8-8 8H3' fill='none' stroke='%23dfba6f' stroke-width='1.6' stroke-opacity='.65'/%3E%3Cpath d='M29 24l5 5-5 5-5-5z' fill='%23dfba6f' fill-opacity='.55' stroke='%23fff0c2' stroke-width='.9'/%3E%3C/svg%3E");
+}
+
+@keyframes gwStartPulse{
+ 0%,100%{box-shadow:inset 0 1px 0 #fff7d6,inset 0 -2px 0 #8d5c1e,0 4px 0 #5b3b13,0 6px 20px rgba(0,0,0,.55),0 0 14px rgba(240,196,104,.30);}
+ 50%{box-shadow:inset 0 1px 0 #fffbe6,inset 0 -2px 0 #8d5c1e,0 4px 0 #5b3b13,0 6px 22px rgba(0,0,0,.55),0 0 26px rgba(158,247,207,.45),0 0 12px rgba(255,224,140,.55);}
+}
+
+/* --- Tactile Fantasy Buttons & Heroic Gold CTAs --- */
+#gameScene.gw5 button{
+ background:linear-gradient(180deg,#25464f 0%,#16303a 55%,#10252f 100%)!important;
+ border:1px solid #7d6b4b!important;
+ border-top-color:#b89b67!important;
+ border-bottom-color:#443927!important;
+ border-radius:10px!important;
+ color:#f4ebd4!important;
+ box-shadow:inset 0 1px 0 rgba(255,238,195,.18),inset 0 -2px 0 rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.38)!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.65)!important;
+ transition:background .16s ease,border-color .16s ease,transform .14s ease,box-shadow .16s ease,filter .16s ease!important;
+}
+#gameScene.gw5 button:not(:disabled):hover{
+ background:linear-gradient(180deg,#305b64 0%,#1e424c 55%,#16323c 100%)!important;
+ border-color:#dfc07d!important;
+ box-shadow:inset 0 1px 0 rgba(255,244,210,.28),inset 0 -2px 0 rgba(0,0,0,.3),0 5px 14px rgba(0,0,0,.45),0 0 12px rgba(132,235,190,.18)!important;
+}
+#gameScene.gw5 button:not(:disabled):active{
+ transform:translateY(1px)!important;
+ box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.4)!important;
+}
+#gameScene.gw5 :is(button.active,button.selected,button[aria-selected=true],button[aria-pressed=true],button[aria-current=page]){
+ background:linear-gradient(160deg,#24594a 0%,#173d38 65%,#112e2c 100%)!important;
+ border-color:#8ff0c2!important;
+ color:#eafff4!important;
+ box-shadow:inset 0 1px 0 rgba(190,255,226,.3),inset 0 -3px 0 #6be3ad,0 0 14px rgba(73,199,147,.28)!important;
+}
+
+/* Primary Heroic Antique-Gold Fantasy CTA Buttons */
+#gameScene.gw5 :is(.goldbtn,#startBtn,#accountSubmit,#redeemSubmit){
+ color:#1d1407!important;
+ background:linear-gradient(180deg,#fff0be 0%,#ecc16e 38%,#cf9642 78%,#b37a2b 100%)!important;
+ border:1px solid #fff2c4!important;
+ border-bottom-color:#7d521a!important;
+ box-shadow:inset 0 1px 0 #fff9e0,inset 0 -2px 0 #8d5c1e,0 4px 0 #5b3b13,0 8px 20px rgba(0,0,0,.5)!important;
+ text-shadow:0 1px 0 rgba(255,246,214,.65)!important;
+ font-weight:700!important;
+ letter-spacing:.02em!important;
+}
+#gameScene.gw5 :is(.goldbtn,#startBtn,#accountSubmit,#redeemSubmit):not(:disabled):hover{
+ background:linear-gradient(180deg,#fff7d6 0%,#f7d282 40%,#dda34d 80%,#c28632 100%)!important;
+ border-color:#fffbe6!important;
+ transform:translateY(-1px)!important;
+ box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 0 #9d6924,0 5px 0 #5b3b13,0 10px 24px rgba(0,0,0,.55),0 0 18px rgba(255,220,130,.4)!important;
+}
+#gameScene.gw5 :is(.goldbtn,#startBtn,#accountSubmit,#redeemSubmit):not(:disabled):active{
+ transform:translateY(2px)!important;
+ box-shadow:inset 0 2px 4px rgba(105,64,14,.35),0 1px 0 #5b3b13,0 3px 8px rgba(0,0,0,.45)!important;
+}
+#gameScene.gw5 #startBtn:not(:disabled){
+ animation:gwStartPulse 2.8s ease-in-out infinite!important;
+}
+
+/* Carved Inputs */
+#gameScene.gw5 :is(input:not([type=range]),select,textarea){
+ background:linear-gradient(180deg,#08151d,#0e212b)!important;
+ border:1px solid #596f74!important;
+ border-top-color:#32464d!important;
+ border-radius:10px!important;
+ color:#f8f0dc!important;
+ box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 1px 0 rgba(255,232,185,.08)!important;
+}
+#gameScene.gw5 :is(input:not([type=range]),select,textarea):focus{
+ border-color:#8becc0!important;
+ box-shadow:inset 0 2px 6px rgba(0,0,0,.55),0 0 0 2px rgba(110,235,180,.22)!important;
+}
+
+/* --- Modals: Carved Stone & Gilded Filigree Grimoire Frames --- */
+#gameScene.gw5 .modal{
+ background:radial-gradient(ellipse at 50% 35%,rgba(14,44,48,.78),rgba(4,10,16,.92))!important;
+ backdrop-filter:blur(9px)!important;
+}
+#gameScene.gw5 .modal>:is(div,section,form){
+ background-color:#0f222b!important;
+ background-image:
+  var(--gw-art-corner-tl),
+  var(--gw-art-corner-tr),
+  var(--gw-art-corner-bl),
+  var(--gw-art-corner-br),
+  radial-gradient(ellipse at 50% 0%,rgba(73,199,147,.16),transparent 52%),
+  linear-gradient(168deg,rgba(24,48,55,.88) 0%,rgba(13,29,37,.93) 50%,rgba(9,20,27,.97) 100%),
+  var(--gw-art-stone)!important;
+ background-position:8px 8px,calc(100% - 8px) 8px,8px calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),center top,center,center!important;
+ background-size:38px 38px,38px 38px,38px 38px,38px 38px,100% 100%,100% 100%,320px 320px!important;
+ background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat!important;
+ border:2px solid #c59f5c!important;
+ border-top-color:#f0d494!important;
+ border-bottom-color:#785b2c!important;
+ border-radius:20px!important;
+ box-shadow:
+  0 32px 96px rgba(0,0,0,.82),
+  0 0 36px rgba(32,120,92,.18),
+  inset 0 0 0 4px #09171e,
+  inset 0 0 0 5px rgba(223,186,111,.32),
+  inset 0 1px 0 rgba(255,240,194,.28)!important;
+}
+#gameScene.gw5 :is(.modalheading,.modal>div>header,.modal>section>header){
+ border-bottom:1px solid rgba(223,186,111,.35)!important;
+ box-shadow:0 1px 0 rgba(0,0,0,.45)!important;
+}
+#gameScene.gw5 :is(.modal h2,#cockpitTitle){
+ color:#fff1c9!important;
+ text-shadow:0 2px 8px rgba(0,0,0,.65),0 0 18px rgba(223,186,111,.18)!important;
+ font-weight:700!important;
+}
+#gameScene.gw5 .modal h2::after{
+ width:68px!important;
+ height:2px!important;
+ background:linear-gradient(90deg,#f3d58e,#7df0bf,transparent)!important;
+ box-shadow:0 0 8px rgba(125,240,191,.35)!important;
+}
+#gameScene.gw5 :is(.eyebrow,.sectiontitle){
+ color:#e3be78!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.6)!important;
+}
+#gameScene.gw5 :is(.closebtn,#closeAccount,.modal header>button:last-child){
+ border-radius:50%!important;
+ background:radial-gradient(circle at 35% 30%,#2c484e,#11242d 72%)!important;
+ border:1.5px solid #c59f5c!important;
+ color:#f8e8c2!important;
+ box-shadow:inset 0 1px 0 rgba(255,240,194,.28),0 3px 10px rgba(0,0,0,.5)!important;
+}
+#gameScene.gw5 :is(.closebtn,#closeAccount,.modal header>button:last-child):hover{
+ background:radial-gradient(circle at 35% 30%,#5c2e32,#2b151a 75%)!important;
+ border-color:#f3b19f!important;
+ color:#ffe6dc!important;
+ transform:rotate(90deg)!important;
+}
+
+/* Inner Sub-Panels & Cards inside Modals */
+#gameScene.gw5 :is(.panel,.statgrid,.tipbox,.inventoryFacts,.craftRules,.cloudCard,.fleetSummary,.damageempty,.emptytower,.forgeHero,.forgeBench,.class3Forge){
+ background:linear-gradient(170deg,rgba(14,35,44,.9),rgba(9,23,30,.95))!important;
+ border:1px solid rgba(197,159,92,.38)!important;
+ box-shadow:inset 0 2px 10px rgba(0,0,0,.42),0 1px 0 rgba(255,235,190,.08)!important;
+}
+#gameScene.gw5 :is(.skillShopCard,.fleetCard,.relicItemCard,.relicchoice,.relicShopCard,.handbookGrid article,.handbookGrid details,.auditRun,.nodecard,.forecast,.petLimitCard,.gemchoice,.socket,.masterychoice,.evolutionchoices button,.branchCard,.craftRecipe){
+ background:linear-gradient(160deg,rgba(31,58,66,.92),rgba(17,36,44,.96))!important;
+ border:1px solid rgba(197,159,92,.44)!important;
+ border-top-color:rgba(240,212,148,.52)!important;
+ box-shadow:inset 0 1px 0 rgba(255,240,194,.14),0 4px 12px rgba(0,0,0,.35)!important;
+}
+#gameScene.gw5 :is(.accountTabs,.inspecttabs,.damagesorts,.handbookTabs,.petTabs){
+ background:linear-gradient(180deg,#091a22,#0f2630)!important;
+ border:1px solid rgba(197,159,92,.4)!important;
+ box-shadow:inset 0 2px 6px rgba(0,0,0,.5)!important;
+}
+#gameScene.gw5 :is(.accountTabs,.inspecttabs,.damagesorts) button.active{
+ background:linear-gradient(180deg,#2b6150,#1a4239)!important;
+ border:1px solid rgba(143,240,194,.55)!important;
+ color:#eafff4!important;
+ box-shadow:inset 0 1px 0 rgba(200,255,230,.25),0 2px 8px rgba(0,0,0,.35)!important;
+}
+#gameScene.gw5 .spendWallet{
+ background:linear-gradient(180deg,#1a373a,#0c2128)!important;
+ border:1.5px solid #c59f5c!important;
+ box-shadow:inset 0 1px 0 rgba(255,240,194,.2),0 3px 10px rgba(0,0,0,.4)!important;
+ color:#ffe6a3!important;
+}
+
+/* --- Login Modal: Illustrated Whisperwood Sanctuary Hero --- */
+#gameScene.gw5 .accountBox{
+ column-gap:28px!important;
+ padding:26px 28px!important;
+}
+#gameScene.gw5 .gwLoginHero{
+ background-color:#0b1e24!important;
+ background-image:
+  linear-gradient(180deg,rgba(7,20,25,.28) 0%,rgba(8,22,27,.45) 45%,rgba(6,18,22,.88) 85%,rgba(6,16,20,.96) 100%),
+  radial-gradient(ellipse at 50% 42%,rgba(73,199,147,.22),transparent 62%),
+  var(--gw-art-login)!important;
+ background-size:cover!important;
+ background-position:center!important;
+ border:1.5px solid #c59f5c!important;
+ border-top-color:#f2d694!important;
+ border-radius:14px!important;
+ padding:24px 16px 20px!important;
+ box-shadow:inset 0 0 0 3px rgba(8,20,25,.7),inset 0 0 34px rgba(0,0,0,.55),0 10px 28px rgba(0,0,0,.55)!important;
+ overflow:hidden!important;
+}
+#gameScene.gw5 .gwLoginLogo{
+ filter:drop-shadow(0 6px 14px rgba(0,0,0,.85)) drop-shadow(0 0 18px rgba(73,199,147,.32))!important;
+}
+#gameScene.gw5 .gwLoginTag{
+ color:#e9e3ce!important;
+ text-shadow:0 2px 6px rgba(0,0,0,.9)!important;
+ background:rgba(7,19,24,.58)!important;
+ border:1px solid rgba(223,186,111,.28)!important;
+ border-radius:10px!important;
+ padding:8px 12px!important;
+ margin-top:16px!important;
+}
+#gameScene.gw5 #accountGuest{
+ background:linear-gradient(180deg,#2b6451 0%,#1d4b3e 58%,#153930 100%)!important;
+ border:1px solid #8ae8bc!important;
+ border-bottom-color:#1c4738!important;
+ color:#eafff2!important;
+ box-shadow:inset 0 1px 0 rgba(210,255,232,.28),0 3px 0 #0d2922,0 6px 16px rgba(0,0,0,.42)!important;
+ font-weight:600!important;
+}
+#gameScene.gw5 #accountGuest:hover{
+ background:linear-gradient(180deg,#357a63 0%,#235d4d 58%,#1b483d 100%)!important;
+ border-color:#bdfce0!important;
+ box-shadow:inset 0 1px 0 rgba(225,255,240,.35),0 4px 0 #0d2922,0 8px 20px rgba(0,0,0,.48),0 0 14px rgba(110,235,180,.28)!important;
+}
+
+/* --- Difficulty Selection Cards: Hand-Painted Fantasy Crests --- */
+#gameScene.gw5 .difficultychoices{
+ gap:14px!important;
+ margin:22px 0!important;
+}
+#gameScene.gw5 .difficultychoices button{
+ align-items:center!important;
+ text-align:center!important;
+ min-height:224px!important;
+ padding:18px 14px 14px!important;
+ gap:8px!important;
+ border-radius:15px!important;
+ background:linear-gradient(175deg,rgba(29,56,64,.94),rgba(13,29,37,.98))!important;
+ border:1.5px solid rgba(197,159,92,.55)!important;
+ box-shadow:inset 0 1px 0 rgba(255,240,194,.18),inset 0 -3px 0 rgba(0,0,0,.35),0 8px 20px rgba(0,0,0,.45)!important;
+}
+#gameScene.gw5 .difficultychoices button::before{
+ content:''!important;
+ display:block!important;
+ width:84px!important;
+ height:84px!important;
+ border-radius:50%!important;
+ background-color:#0d2029!important;
+ background-image:url('./assets/ui/art/diff-explorer.webp')!important;
+ background-size:cover!important;
+ background-position:center!important;
+ border:2px solid #dfba6f!important;
+ box-shadow:0 6px 16px rgba(0,0,0,.6),0 0 18px rgba(223,186,111,.25),inset 0 0 10px rgba(0,0,0,.4)!important;
+ margin-bottom:4px!important;
+ flex:none!important;
+ transition:transform .2s ease,box-shadow .2s ease!important;
+}
+#gameScene.gw5 .difficultychoices button:nth-child(2)::before{
+ background-image:url('./assets/ui/art/diff-warden.webp')!important;
+ border-color:#7ef0be!important;
+ box-shadow:0 6px 16px rgba(0,0,0,.6),0 0 20px rgba(73,199,147,.32),inset 0 0 10px rgba(0,0,0,.4)!important;
+}
+#gameScene.gw5 .difficultychoices button:nth-child(3)::before{
+ background-color:#1a1219!important;
+ background-image:url('./assets/ui/art/diff-nightmare.webp')!important;
+ border-color:#e98a7c!important;
+ box-shadow:0 6px 16px rgba(0,0,0,.6),0 0 20px rgba(235,96,82,.35),inset 0 0 10px rgba(0,0,0,.4)!important;
+}
+#gameScene.gw5 .difficultychoices button:hover{
+ transform:translateY(-4px)!important;
+ border-color:#f5da99!important;
+ box-shadow:inset 0 1px 0 rgba(255,245,215,.26),0 14px 28px rgba(0,0,0,.55),0 0 20px rgba(223,186,111,.22)!important;
+}
+#gameScene.gw5 .difficultychoices button:hover::before{
+ transform:scale(1.07)!important;
+}
+#gameScene.gw5 .difficultychoices button.active,
+#gameScene.gw5 .difficultychoices button.selected,
+#gameScene.gw5 .difficultychoices button[aria-pressed=true]{
+ background:linear-gradient(175deg,rgba(33,76,65,.96),rgba(14,39,38,.98))!important;
+ border-color:#93f3c7!important;
+ box-shadow:inset 0 1px 0 rgba(205,255,232,.3),inset 0 -3px 0 #70e5b1,0 10px 26px rgba(0,0,0,.55),0 0 24px rgba(73,199,147,.32)!important;
+}
+#gameScene.gw5 .difficultychoices b{
+ font-size:16px!important;
+ color:#fff0c6!important;
+}
+#gameScene.gw5 .difficultychoices small{
+ color:#c5d9d6!important;
+ text-align:center!important;
+}
+#gameScene.gw5 .difficultychoices em{
+ align-self:center!important;
+ margin-top:auto!important;
+ font-style:normal!important;
+ font-size:9px!important;
+ font-weight:700!important;
+ letter-spacing:.14em!important;
+ padding:3px 10px!important;
+ border-radius:999px!important;
+ background:rgba(7,20,26,.72)!important;
+ border:1px solid rgba(223,186,111,.38)!important;
+ color:#e7c986!important;
+}
+#gameScene.gw5 .difficultychoices button:nth-child(2) em{
+ border-color:rgba(126,240,190,.45)!important;
+ color:#9df5cd!important;
+}
+#gameScene.gw5 .difficultychoices button:nth-child(3) em{
+ border-color:rgba(239,142,132,.48)!important;
+ color:#ffb5aa!important;
+}
+
+/* --- Power Tree Constellation Polish --- */
+#gameScene.gw5 .starmap{
+ background:
+  radial-gradient(ellipse at 50% 35%,rgba(49,134,104,.24),transparent 65%),
+  radial-gradient(circle at 20% 80%,rgba(223,186,111,.1),transparent 45%),
+  linear-gradient(180deg,#0a1c24,#07141c)!important;
+ border:1.5px solid rgba(197,159,92,.48)!important;
+ box-shadow:inset 0 0 32px rgba(0,0,0,.65)!important;
+}
+#gameScene.gw5 .pointdisplay{
+ background:linear-gradient(150deg,#1f4e43,#11302c)!important;
+ border:1.5px solid #89e5ba!important;
+ box-shadow:inset 0 1px 0 rgba(200,255,230,.22),0 4px 12px rgba(0,0,0,.35)!important;
+}
+#gameScene.gw5 #constellation .nodeCard{
+ fill:#16313c!important;
+ stroke:#89795b!important;
+ stroke-width:1.4px!important;
+}
+#gameScene.gw5 #constellation .node.available .nodeCard{
+ fill:#1f483e!important;
+ stroke:#8be7bc!important;
+}
+#gameScene.gw5 #constellation .node.selected .nodeCard{
+ fill:#2e5a4b!important;
+ stroke:#ffe294!important;
+ stroke-width:2.5px!important;
+ filter:drop-shadow(0 0 8px rgba(255,226,148,.45));
+}
+
+/* --- Wave Banner: Ornate Fantasy Heraldic Scroll --- */
+#gameScene.gw5 #wavebanner{
+ background:
+  linear-gradient(180deg,rgba(23,51,58,.96),rgba(10,24,31,.98)),
+  var(--gw-art-stone)!important;
+ border:2px solid #dfba6f!important;
+ border-top-color:#fff0c2!important;
+ border-radius:6px 22px!important;
+ color:#fff1c9!important;
+ text-shadow:0 2px 6px rgba(0,0,0,.8)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.7),inset 0 0 0 3px #0a1b22,0 0 22px rgba(223,186,111,.25)!important;
+}
+#gameScene.gw5 #wavebanner.boss{
+ background:linear-gradient(180deg,rgba(82,29,39,.96),rgba(42,14,22,.98))!important;
+ border-color:#f5a092!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.75),inset 0 0 0 3px #230a10,0 0 28px rgba(240,104,92,.4)!important;
+}
+
+/* --- Tooltip: Gilded Grimoire Card --- */
+#gameScene.gw5 #gwTooltip{
+ background:linear-gradient(170deg,rgba(20,44,52,.97),rgba(9,22,29,.98))!important;
+ border:1.5px solid #c9a45f!important;
+ color:#f4edd8!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,240,194,.2)!important;
+}
+
+/* --- Desktop HUD Artwork Upgrade --- */
+@media(min-width:1101px) and (min-height:601px){
+ /* Top-Right Gilded Bronze Medallion Buttons */
+ #gameScene.gw5 .masthead .iconbtn{
+  background:radial-gradient(circle at 35% 28%,#2b4f56 0%,#142c36 68%,#0c1e26 100%)!important;
+  border:1.5px solid #c49f5c!important;
+  border-top-color:#f0d494!important;
+  box-shadow:inset 0 1px 0 rgba(255,240,194,.28),0 4px 10px rgba(0,0,0,.55)!important;
+ }
+ #gameScene.gw5 .masthead .iconbtn:hover{
+  border-color:#fff0c2!important;
+  transform:translateY(-2px) scale(1.06)!important;
+  box-shadow:inset 0 1px 0 rgba(255,248,220,.4),0 6px 14px rgba(0,0,0,.6),0 0 14px rgba(223,186,111,.35)!important;
+ }
+
+ /* Top Center Resource Plaques: Carved Stone & Burnished Gold Banners */
+ #gameScene.gw5 .resourcePlaque{
+  background-color:#10252e!important;
+  background-image:
+   linear-gradient(180deg,rgba(32,62,68,.92) 0%,rgba(14,32,40,.96) 58%,rgba(9,21,28,.98) 100%),
+   var(--gw-art-stone)!important;
+  background-size:100% 100%,240px 240px!important;
+  border:1.5px solid #c59f5c!important;
+  border-top-color:#f0d494!important;
+  border-bottom-color:#6d5126!important;
+  border-radius:13px!important;
+  box-shadow:
+   0 6px 18px rgba(0,0,0,.58),
+   inset 0 0 0 2px rgba(8,19,24,.85),
+   inset 0 1px 0 rgba(255,240,194,.25)!important;
+ }
+ #gameScene.gw5 .resourcePlaque:nth-child(1){
+  box-shadow:0 6px 18px rgba(0,0,0,.58),inset 0 0 0 2px rgba(8,19,24,.85),inset 0 1px 0 rgba(255,240,194,.25),0 0 14px rgba(242,193,92,.14)!important;
+ }
+ #gameScene.gw5 .resourcePlaque:nth-child(2){
+  box-shadow:0 6px 18px rgba(0,0,0,.58),inset 0 0 0 2px rgba(8,19,24,.85),inset 0 1px 0 rgba(255,240,194,.25),0 0 14px rgba(73,199,147,.18)!important;
+ }
+ #gameScene.gw5 .resourcePlaque small{
+  color:#d9c08e!important;
+  font-weight:600!important;
+  letter-spacing:.06em!important;
+ }
+ #gameScene.gw5 .resourcePlaque strong{
+  color:#fff2cc!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.78)!important;
+ }
+ #gameScene.gw5 .resourcePlaque .corehealth{
+  height:4px!important;
+  border-radius:999px!important;
+  background:#07151c!important;
+  box-shadow:0 0 8px rgba(102,240,184,.45)!important;
+ }
+
+ /* Left Profile Badge */
+ #gameScene.gw5 #rankHud{
+  background:linear-gradient(160deg,rgba(24,49,56,.94),rgba(10,24,31,.97))!important;
+  border:1.5px solid #b59254!important;
+  border-left:3px solid #79e8b8!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,194,.16)!important;
+ }
+
+ /* Left Command Bastion Panel */
+ #gameScene.gw5 #gwCommandBack{
+  background-color:#0e232c!important;
+  background-image:
+   var(--gw-art-corner-tl),
+   var(--gw-art-corner-tr),
+   radial-gradient(ellipse at 50% 0%,rgba(73,199,147,.2),transparent 52%),
+   linear-gradient(170deg,rgba(25,52,59,.92) 0%,rgba(12,28,36,.96) 60%,rgba(9,20,27,.98) 100%),
+   var(--gw-art-stone)!important;
+  background-position:4px 4px,calc(100% - 4px) 4px,center top,center,center!important;
+  background-size:28px 28px,28px 28px,100% 100%,100% 100%,260px 260px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat!important;
+  border:1.5px solid #c59f5c!important;
+  border-top-color:#f0d494!important;
+  border-bottom-color:#6d5126!important;
+  border-radius:16px!important;
+  box-shadow:
+   0 12px 28px rgba(0,0,0,.62),
+   inset 0 0 0 3px rgba(8,19,24,.8),
+   inset 0 1px 0 rgba(255,240,194,.22)!important;
+ }
+ #gameScene.gw5 #gwCommandBack::before{
+  top:0!important;
+  left:26px!important;
+  right:26px!important;
+  height:2px!important;
+  background:linear-gradient(90deg,transparent,#f0d494 25%,#9ef7cf 50%,#f0d494 75%,transparent)!important;
+  box-shadow:0 0 10px rgba(158,247,207,.5)!important;
+ }
+ #gameScene.gw5 #gwCommandRail #gwCommandTitle{
+  padding-bottom:6px!important;
+  border-bottom:1px solid rgba(223,186,111,.28)!important;
+ }
+ #gameScene.gw5 #gwCommandRail #gwCommandTitle strong{
+  color:#ffeec2!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.8)!important;
+  letter-spacing:.03em!important;
+ }
+ #gameScene.gw5 #gwCommandRail #cockpitDock button{
+  background:linear-gradient(165deg,rgba(36,67,75,.95),rgba(17,37,46,.98))!important;
+  border:1px solid rgba(197,159,92,.48)!important;
+  border-top-color:rgba(242,214,148,.58)!important;
+  box-shadow:inset 0 1px 0 rgba(255,240,194,.16),0 3px 8px rgba(0,0,0,.42)!important;
+ }
+ #gameScene.gw5 #gwCommandRail #cockpitDock button:hover{
+  background:linear-gradient(165deg,rgba(47,89,96,.98),rgba(24,52,60,.98))!important;
+  border-color:#f0d494!important;
+  transform:translateY(-1px)!important;
+ }
+ #gameScene.gw5 #gwCommandRail #cockpitDock #skillShopBtn{
+  background:linear-gradient(180deg,#2d6552 0%,#1c493c 60%,#14362d 100%)!important;
+  border:1.5px solid #91edc2!important;
+  border-bottom-color:#1e4a3b!important;
+  box-shadow:inset 0 1px 0 rgba(215,255,235,.28),0 3px 10px rgba(0,0,0,.45),0 0 12px rgba(73,199,147,.2)!important;
+ }
+ #gameScene.gw5 #gwCommandRail #nodeEarnHud{
+  background:linear-gradient(160deg,#0c262b,#081920)!important;
+  border:1px solid rgba(138,232,188,.45)!important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.55)!important;
+ }
+ #gameScene.gw5 .nodeEarnTrack{
+  height:5px!important;
+  border-radius:999px!important;
+  background:#051117!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.8)!important;
+  overflow:hidden!important;
+ }
+ #gameScene.gw5 .nodeEarnTrack>*{
+  background:linear-gradient(90deg,#2fb888,#8cf5c6,#f7d887)!important;
+  box-shadow:0 0 10px rgba(140,245,198,.65)!important;
+ }
+
+ /* Right Field Skills Rail: Runic Spell Tablets */
+ #gameScene.gw5 #gwSkillLabel{
+  color:#ffeec2!important;
+  text-shadow:0 2px 6px rgba(0,0,0,.9)!important;
+  background:linear-gradient(180deg,rgba(19,43,50,.88),rgba(10,24,31,.92))!important;
+  border:1px solid rgba(197,159,92,.45)!important;
+  border-radius:8px!important;
+  padding:2px 4px!important;
+ }
+ #gameScene.gw5 #skillBelt button{
+  background:linear-gradient(170deg,rgba(27,54,62,.94),rgba(11,26,33,.97))!important;
+  border:1.5px solid rgba(197,159,92,.55)!important;
+  border-top-color:rgba(242,214,148,.68)!important;
+  border-radius:12px!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,240,194,.18)!important;
+  opacity:.92!important;
+ }
+ #gameScene.gw5 #skillBelt button:hover:not(:disabled){
+  opacity:1!important;
+  border-color:#93f3c7!important;
+  transform:translateX(-2px)!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.6),0 0 14px rgba(110,235,180,.28)!important;
+ }
+ #gameScene.gw5 #skillBelt b{
+  background:rgba(9,22,28,.85)!important;
+  border:1px solid rgba(223,186,111,.48)!important;
+  border-radius:6px!important;
+  padding:0 5px!important;
+  color:#ffe6a1!important;
+ }
+
+ /* Bottom Tower Build Deck: Carved Wood & Gold Tray + Illuminated Parchment Cards */
+ #gameScene.gw5 #quickBuild{
+  background-color:#0e232c!important;
+  background-image:
+   radial-gradient(ellipse at 50% 0%,rgba(223,186,111,.16),transparent 65%),
+   linear-gradient(180deg,rgba(29,56,62,.94) 0%,rgba(14,31,39,.97) 55%,rgba(9,20,27,.99) 100%),
+   var(--gw-art-stone)!important;
+  background-size:100% 100%,100% 100%,260px 260px!important;
+  border:2px solid #c59f5c!important;
+  border-top-color:#f2d694!important;
+  border-bottom-color:#684c23!important;
+  border-radius:17px!important;
+  box-shadow:
+   0 12px 32px rgba(0,0,0,.7),
+   inset 0 0 0 3px rgba(8,19,24,.78),
+   inset 0 1px 0 rgba(255,242,202,.28)!important;
+ }
+ #gameScene.gw5 #quickBuild::before,
+ #gameScene.gw5 #quickBuild::after{
+  background:rgba(9,22,28,.82)!important;
+  border:1px solid rgba(197,159,92,.42)!important;
+  border-radius:8px!important;
+  padding:2px 9px!important;
+  top:-25px!important;
+  color:#f5dfb0!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.8)!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.45)!important;
+ }
+ #gameScene.gw5 #quickBuild::after{
+  color:#b6e6d4!important;
+  border-color:rgba(126,240,190,.35)!important;
+ }
+ #gameScene.gw5 #quickBuild button{
+  background-color:#efe4ca!important;
+  background-image:
+   linear-gradient(160deg,rgba(255,250,235,.55) 0%,rgba(235,218,180,.35) 60%,rgba(196,174,126,.45) 100%),
+   var(--gw-art-parchment)!important;
+  background-size:100% 100%,180px 180px!important;
+  border:1.5px solid #c59f5c!important;
+  border-top-color:#fff2cc!important;
+  border-bottom-color:#826230!important;
+  border-radius:12px!important;
+  box-shadow:
+   inset 0 1px 0 rgba(255,252,240,.9),
+   inset 0 0 0 2px rgba(255,244,212,.45),
+   0 4px 0 #4d3b1e,
+   0 6px 14px rgba(0,0,0,.48)!important;
+  text-shadow:none!important;
+ }
+ #gameScene.gw5 #quickBuild button:hover:not(:disabled){
+  transform:translateY(-6px) scale(1.02)!important;
+  border-color:#fff2bd!important;
+  background-image:
+   linear-gradient(160deg,rgba(255,253,242,.72) 0%,rgba(220,247,225,.42) 65%,rgba(182,226,195,.48) 100%),
+   var(--gw-art-parchment)!important;
+  box-shadow:
+   inset 0 1px 0 #ffffff,
+   inset 0 0 0 2px rgba(158,247,207,.65),
+   0 6px 0 #3f583f,
+   0 14px 24px rgba(0,0,0,.62),
+   0 0 18px rgba(158,247,207,.4)!important;
+ }
+ #gameScene.gw5 #quickBuild button:hover:not(:disabled) .quickTowerArt{
+  transform:scale(1.1) translateY(-2px)!important;
+ }
+ #gameScene.gw5 #quickBuild button.active{
+  transform:translateY(-5px)!important;
+  background-image:
+   linear-gradient(155deg,rgba(222,255,232,.78),rgba(158,232,193,.72)),
+   var(--gw-art-parchment)!important;
+  border-color:#c8ffe2!important;
+  box-shadow:
+   inset 0 0 0 2px #2c7a56,
+   0 0 0 2px #8ff0c2,
+   0 5px 0 #1f543c,
+   0 12px 24px rgba(0,0,0,.6),
+   0 0 24px rgba(110,240,185,.5)!important;
+ }
+ #gameScene.gw5 #quickBuild .gwShortcut{
+  background:linear-gradient(180deg,#2c4448,#162a30)!important;
+  border:1px solid #c59f5c!important;
+  color:#ffeec2!important;
+  border-radius:5px!important;
+  font-weight:700!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.45)!important;
+ }
+ #gameScene.gw5 #quickBuild small{
+  color:#1e302c!important;
+  font-weight:700!important;
+  text-shadow:0 1px 0 rgba(255,252,240,.75)!important;
+ }
+ #gameScene.gw5 #quickBuild button>span:not(.towerTypeQuota):not(.gwRole){
+  color:#7c4d0f!important;
+  text-shadow:0 1px 0 rgba(255,248,225,.8)!important;
+ }
+ #gameScene.gw5 #quickBuild .towerTypeQuota{
+  color:#4c5d51!important;
+  font-weight:600!important;
+ }
+ #gameScene.gw5 #quickBuild button.gvPoor{
+  filter:saturate(.38) brightness(.8)!important;
+ }
+
+ /* Bottom Battle Controls Dock */
+ #gameScene.gw5 .battlecontrols{
+  background-color:#0e222b!important;
+  background-image:
+   linear-gradient(180deg,rgba(27,54,61,.95),rgba(11,26,34,.98)),
+   var(--gw-art-stone)!important;
+  border:1.5px solid #c59f5c!important;
+  border-top-color:#f0d494!important;
+  border-radius:15px!important;
+  box-shadow:
+   0 8px 24px rgba(0,0,0,.68),
+   inset 0 0 0 2px rgba(8,19,24,.82),
+   inset 0 1px 0 rgba(255,240,194,.24)!important;
+ }
+ #gameScene.gw5 .messagebar{
+  background:linear-gradient(180deg,rgba(19,44,52,.94),rgba(10,25,32,.96))!important;
+  border:1px solid rgba(197,159,92,.55)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,240,194,.16)!important;
+  color:#f2ead5!important;
+ }
+ #gameScene.gw5 #hudToggle{
+  background:linear-gradient(180deg,rgba(24,49,56,.9),rgba(11,25,32,.94))!important;
+  border:1px solid rgba(197,159,92,.5)!important;
+  border-radius:999px!important;
+  color:#e8d7b0!important;
+ }
+}
+
+@media(max-width:600px){
+ #gameScene.gw5 .difficultychoices button{
+  flex-direction:row!important;
+  text-align:left!important;
+  min-height:96px!important;
+ }
+ #gameScene.gw5 .difficultychoices button::before{
+  width:58px!important;
+  height:58px!important;
+  margin-bottom:0!important;
+  margin-right:8px!important;
+ }
+ #gameScene.gw5 .difficultychoices small{
+  text-align:left!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #gameScene.gw5 #startBtn:not(:disabled){animation:none!important;}
+}
